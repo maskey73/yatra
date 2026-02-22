@@ -1,0 +1,118 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 40 30% 97%;
+    --foreground: 200 25% 15%;
+    --card: 40 25% 99%;
+    --card-foreground: 200 25% 15%;
+    --popover: 40 25% 99%;
+    --popover-foreground: 200 25% 15%;
+    --primary: 168 72% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 40 15% 94%;
+    --muted-foreground: 200 10% 46%;
+    --accent: 25 90% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 168 72% 29%;
+    --chart-1: 168 72% 29%;
+    --chart-2: 35 85% 55%;
+    --chart-3: 25 90% 52%;
+    --chart-4: 150 45% 38%;
+    --chart-5: 215 50% 45%;
+    --radius: 0.625rem;
+    --sidebar-background: 40 25% 99%;
+    --sidebar-foreground: 200 25% 15%;
+    --sidebar-primary: 168 72% 29%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 15% 94%;
+    --sidebar-accent-foreground: 200 25% 15%;
+    --sidebar-border: 40 15% 88%;
+    --sidebar-ring: 168 72% 29%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Payment success animations */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes progress-bar {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    width: 95%;
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall linear forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-draw-check {
+  animation: draw-check 0.6s ease-out 0.4s forwards;
+}
+
+.animate-progress-bar {
+  animation: progress-bar 3s ease-in-out infinite;
+}
