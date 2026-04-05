@@ -1,0 +1,6 @@
+app/admin/map/page.tsx(7,17): error TS2307: Cannot find module '@/components/MapSimple' or its corresponding type declarations.
+app/guide/places/page.tsx(14,17): error TS2307: Cannot find module '@/components/MapSimple' or its corresponding type declarations.
+app/guide/places/page.tsx(200,32): error TS7006: Parameter 'lat' implicitly has an 'any' type.
+app/guide/places/page.tsx(200,37): error TS7006: Parameter 'lng' implicitly has an 'any' type.
+app/places/[id]/page.tsx(25,17): error TS2307: Cannot find module '@/components/MapSimple' or its corresponding type declarations.
+app/user/trips/page.tsx(25,17): error TS2307: Cannot find module '@/components/MapSimple' or its corresponding type declarations.

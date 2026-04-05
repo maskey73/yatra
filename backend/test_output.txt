@@ -1,0 +1,95 @@
+FAIL tests/auth.test.js (25.761 s)
+  Authentication Security Tests
+    POST /api/auth/register
+      ├ù should enforce default tourist role and reject role escalation (1452 ms)
+      ├ù should prevent registration without email verification (34 ms)
+    POST /api/auth/login
+      ΓêÜ should reject login for suspended users (172 ms)
+      ΓêÜ should reject login for unverified users (non-admin) (157 ms)
+      ├ù should allow login for unverified admin users (282 ms)
+    POST /api/auth/verify-otp
+      ├ù should reject OTP login for suspended users (157 ms)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/register ΓÇ║ should enforce default tourist role and reject role escalation
+
+    expected 201 "Created", got 400 "Bad Request"
+
+      40 |         .post('/api/auth/register')
+      41 |         .send(userData)
+    > 42 |         .expect(201);
+         |          ^
+      43 |
+      44 |       // Verify role was enforced to 'tourist'
+      45 |       expect(response.body.user.role).toBe('tourist');
+
+      at Object.expect (tests/auth.test.js:42:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/register ΓÇ║ should prevent registration without email verification
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Email not verified"
+    Received string:    "Validation failed"
+
+      62 |         .expect(400);
+      63 |
+    > 64 |       expect(response.body.message).toContain('Email not verified');
+         |                                     ^
+      65 |     });
+      66 |   });
+      67 |
+
+      at Object.toContain (tests/auth.test.js:64:37)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should allow login for unverified admin users
+
+    expected 200 "OK", got 500 "Internal Server Error"
+
+      127 |           password: 'password123'
+      128 |         })
+    > 129 |         .expect(200);
+          |          ^
+      130 |
+      131 |       expect(response.body.user.role).toBe('admin');
+      132 |     });
+
+      at Object.expect (tests/auth.test.js:129:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/verify-otp ΓÇ║ should reject OTP login for suspended users
+
+    expected 403 "Forbidden", got 400 "Bad Request"
+
+      162 |           otp: otp
+      163 |         })
+    > 164 |         .expect(403);
+          |          ^
+      165 |
+      166 |       expect(response.body.message).toContain('Account suspended');
+      167 |     });
+
+      at Object.expect (tests/auth.test.js:164:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 2 passed, 6 total
+Snapshots:   0 total
+Time:        26.57 s, estimated 122 s
+Ran all test suites matching /tests\\auth.test.js/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

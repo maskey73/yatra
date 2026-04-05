@@ -1,0 +1,362 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/Singularity-Main/Rahul/Yatra/frontend[39m
+
+ [33mΓ¥»[39m tests/smoke.test.tsx [2m ([22m[2m3 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 459[2mms[22m[39m
+[31m   [33mΓ¥»[31m tests/smoke.test.tsx[2m > [22mSmoke Tests[2m > [22mshould render home page without crashing[39m
+[31m     ΓåÆ Found multiple elements with the text: /Yatra/i
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<span[31m
+  [33mclass[31m=[32m"inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"[31m
+[36m>[31m
+  [0mWhy Yatra[0m
+[36m</span>[31m
+
+Ignored nodes: comments, script, style
+[36m<p[31m
+  [33mclass[31m=[32m"mx-auto mt-4 max-w-2xl text-muted-foreground"[31m
+[36m>[31m
+  [0mReal stories from real adventurers who explored Nepal with Yatra[0m
+[36m</p>[31m
+
+Ignored nodes: comments, script, style
+[36m<p[31m
+  [33mclass[31m=[32m"text-xs text-slate-500"[31m
+[36m>[31m
+  [0m┬⌐ 2026 Yatra. All rights reserved.[0m
+[36m</p>[31m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main>[31m
+      [36m<header[31m
+        [33mclass[31m=[32m"fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent border-b border-transparent"[31m
+        [33mstyle[31m=[32m"transform: translateY(-100px);"[31m
+      [36m>[31m
+        [36m<nav[31m
+          [33mclass[31m=[32m"mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-8"[31m
+        [36m>[31m
+          [36m<a[31m
+            [33mclass[31m=[32m"flex items-center"[31m
+            [33mhref[31m=[32m"/"[31m
+          [36m>[31m
+            [36m<span[31m
+              [33mclass[31m=[32m"text-2xl font-bold tracking-tight transition-colors duration-500 text-white"[31m
+              [33mstyle[31m=[32m"font-family: \"Playfair Display\", \"Georgia\", serif; letter-spacing: 0.02em;"[31m
+            [36m>[31m
+              [0mY─ütra[0m
+            [36m</span>[31m
+          [36m</a>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"hidden items-center gap-8 md:flex"[31m
+          [36m>[31m
+            [36m<a[31m
+              [33mclass[31m=[32m"relative text-sm font-medium transition-colors duration-300 text-white/80 hover:text-white"[31m
+              [33mhref[31m=[32m"#how-it-works"[31m
+              [33mstyle[31m=[32m"opacity: 0; transform: translateY(-10px);"[31m
+            [36m>[31m
+              [0mHow It Works[0m
+            [36m</a>[31m
+            [36m<a[31m
+              [33mclass[31m=[32m"relative text-sm font-medium transition-colors duration-300 text-white/80 hover:text-white"[31m
+              [33mhref[31m=[32m"#destinations"[31m
+              [33mstyle[31m=[32m"opacity: 0; transform: translateY(-10px);"[31m
+            [36m>[31m
+              [0mDestinations[0m
+            [36m</a>[31m
+            [36m<a[31m
+              [33mclass[31m=[32m"relative text-sm font-medium transition-colors duration-300 text-white/80 hover:text-white"[31m
+              [33mhref[31m=[32m"#testimonials"[31m
+              [33mstyle[31m=[32m"opacity: 0; transform: translateY(-10px);"[31m
+            [36m>[31m
+              [0mTestimonials[0m
+            [36m</a>[31m
+          [36m</div>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"hidden items-center gap-3 md:flex"[31m
+          [36m>[31m
+            [36m<button[31m
+              [33maria-expanded[31m=[32m"false"[31m
+              [33maria-haspopup[31m=[32m"menu"[31m
+              [33mclass[31m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9"[31m
+              [33mdata-state[31m=[32m"closed"[31m
+              [33mid[31m=[32m"radix-_r_6_"[31m
+              [33mtype[31m=[32m"button"[31m
+            [36m>[31m
+              [36m<svg[31m
+                [33maria-hidden[31m=[32m"true"[31m
+                [33mclass[31m=[32m"lucide lucide-monitor h-4 w-4"[31m
+                [33mfill[31m=[32m"none"[31m
+                [33mheight[31m=[32m"24"[31m
+                [33mstroke[31m=[32m"currentColor"[31m
+                [33mstroke-linecap[31m=[32m"round"[31m
+                [33mstroke-linejoin[31m=[32m"round"[31m
+                [33mstroke-width[31m=[32m"2"[31m
+                [33mviewBox[31m=[32m"0 0 24 24"[31m
+                [33mwidth[31m=[32m"24"[31m
+                [33mxmlns[31m=[32m"http://www.w3.org/2000/svg"[31m
+              [36m>[31m
+                [36m<rect[31m
+                  [33mheight[31m=[32m"14"[31m
+                  [33mrx[31m=[32m"2"[31m
+                  [33mwidth[31m=[32m"20"[31m
+                  [33mx[31m=[32m"2"[31m
+                  [33my[31m=[32m"3"[31m
+                [36m/>[31m
+                [36m<line[31m
+                  [33mx1[31m=[32m"8"[31m
+                  [33mx2[31m=[32m"16"[31m
+                  [33my1[31m=[32m"21"[31m
+                  [33my2[31m=[32m"21"[31m
+                [36m/>[31m
+                [36m<line[31m
+                  [33mx1[31m=[32m"12"[31m
+                  [33mx2[31m=[32m"12"[31m
+                  [33my1[31m=[32m"17"[31m
+                  [33my2[31m=[32m"21"[31m
+                [36m/>[31m
+              [36m</svg>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"sr-only"[31m
+              [36m>[31m
+                [0mToggle theme[0m
+              [36m</span>[31m
+            [36m</button>[31m
+            [36m<a[31m
+              [33mhref[31m=[32m"/login"[31m
+            [36m>[31m
+              [36m<div[31m
+                [33mtabindex[31m=[32m"0"[31m
+              [36m>[31m
+                [36m<button[31m
+                  [33mclass[31m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:text-accent-foreground h-9 rounded-md px-3 font-medium transition-colors duration-300 text-white hover:bg-white/10"[31m
+                [36m>[31m
+                  [0mLogin[0m
+                [36m</button>[31m
+              [36m</div>[31m
+            [36m</a>[31m
+            [36m<a[31m
+              [33mhref[31m=[32m"/register"[31m
+            [36m>[31m
+              [36m<div[31m
+                [33mtabindex[31m=[32m"0"[31m
+              [36m>[31m
+                [36m<button[31m
+                  [33mclass[31m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 rounded-md px-3 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 font-medium"[31m
+                [36m>[31m
+                  [0mGet Started[0m
+                [36m</button>[31m
+              [36m</div>[31m
+            [36m</a>[31m
+          [36m</div>[31m
+          [36m<button[31m
+            [33maria-label[31m=[32m"Open menu"[31m
+            [33mclass[31m=[32m"md:hidden transition-colors text-white"[31m
+            [33mtype[31m=[32m"button"[31m
+          [36m>[31m
+            [36m<svg[31m
+              [33maria-hidden[31m=[32m"true"[31m
+              [33mclass[31m=[32m"lucide lucide-menu h-6 w-6"[39...[39m
+[31m   [33mΓ¥»[31m tests/smoke.test.tsx[2m > [22mSmoke Tests[2m > [22mshould have proper meta tags[39m
+[31m     ΓåÆ the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string[39m
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/smoke.test.tsx > Smoke Tests > should render home page without crashing
+TestingLibraryElementError: Found multiple elements with the text: /Yatra/i
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<span
+  class="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"
+>
+  Why Yatra
+</span>
+
+Ignored nodes: comments, script, style
+<p
+  class="mx-auto mt-4 max-w-2xl text-muted-foreground"
+>
+  Real stories from real adventurers who explored Nepal with Yatra
+</p>
+
+Ignored nodes: comments, script, style
+<p
+  class="text-xs text-slate-500"
+>
+  ┬⌐ 2026 Yatra. All rights reserved.
+</p>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main>
+      <header
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent border-b border-transparent"
+        style="transform: translateY(-100px);"
+      >
+        <nav
+          class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-8"
+        >
+          <a
+            class="flex items-center"
+            href="/"
+          >
+            <span
+              class="text-2xl font-bold tracking-tight transition-colors duration-500 text-white"
+              style="font-family: \"Playfair Display\", \"Georgia\", serif; letter-spacing: 0.02em;"
+            >
+              Y─ütra
+            </span>
+          </a>
+          <div
+            class="hidden items-center gap-8 md:flex"
+          >
+            <a
+              class="relative text-sm font-medium transition-colors duration-300 text-white/80 hover:text-white"
+              href="#how-it-works"
+              style="opacity: 0; transform: translateY(-10px);"
+            >
+              How It Works
+            </a>
+            <a
+              class="relative text-sm font-medium transition-colors duration-300 text-white/80 hover:text-white"
+              href="#destinations"
+              style="opacity: 0; transform: translateY(-10px);"
+            >
+              Destinations
+            </a>
+            <a
+              class="relative text-sm font-medium transition-colors duration-300 text-white/80 hover:text-white"
+              href="#testimonials"
+              style="opacity: 0; transform: translateY(-10px);"
+            >
+              Testimonials
+            </a>
+          </div>
+          <div
+            class="hidden items-center gap-3 md:flex"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9"
+              data-state="closed"
+              id="radix-_r_6_"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-monitor h-4 w-4"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="14"
+                  rx="2"
+                  width="20"
+                  x="2"
+                  y="3"
+                />
+                <line
+                  x1="8"
+                  x2="16"
+                  y1="21"
+                  y2="21"
+                />
+                <line
+                  x1="12"
+                  x2="12"
+                  y1="17"
+                  y2="21"
+                />
+              </svg>
+              <span
+                class="sr-only"
+              >
+                Toggle theme
+              </span>
+            </button>
+            <a
+              href="/login"
+            >
+              <div
+                tabindex="0"
+              >
+                <button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:text-accent-foreground h-9 rounded-md px-3 font-medium transition-colors duration-300 text-white hover:bg-white/10"
+                >
+                  Login
+                </button>
+              </div>
+            </a>
+            <a
+              href="/register"
+            >
+              <div
+                tabindex="0"
+              >
+                <button
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 rounded-md px-3 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 font-medium"
+                >
+                  Get Started
+                </button>
+              </div>
+            </a>
+          </div>
+          <button
+            aria-label="Open menu"
+            class="md:hidden transition-colors text-white"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-menu h-6 w-6"[39...
+ Γ¥» Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ Γ¥» getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ Γ¥» getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ Γ¥» node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ Γ¥» tests/smoke.test.tsx:40:19
+     38|   it('should render home page without crashing', () => {
+     39|     render(<HomePage />);
+     40|     expect(screen.getByText(/Yatra/i)).toBeInTheDocument();
+       |                   ^
+     41|   });
+     42| 
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/smoke.test.tsx > Smoke Tests > should have proper meta tags
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ Γ¥» tests/smoke.test.tsx:46:32
+     44|     render(<HomePage />);
+     45|     const title = document.querySelector('title');
+     46|     expect(title?.textContent).toContain('Yatra');
+       |                                ^
+     47|   });
+     48| 
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 14:18:30
+[2m   Duration [22m 3.18s[2m (transform 190ms, setup 137ms, collect 992ms, tests 459ms, environment 691ms, prepare 187ms)[22m
+

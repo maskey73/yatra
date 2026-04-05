@@ -1,0 +1,11 @@
+app/login-otp/page.tsx(71,19): error TS2339: Property 'setUser' does not exist on type 'AuthContextType'.
+app/login-otp/page.tsx(72,16): error TS2339: Property 'setUser' does not exist on type 'AuthContextType'.
+app/places/[id]/page.tsx(18,32): error TS2305: Module '"@/lib/mapUtils"' has no exported member 'formatDistance'.
+app/user/explore/page.tsx(15,23): error TS2305: Module '"@/lib/mapUtils"' has no exported member 'formatDistance'.
+lib/data.ts(21,5): error TS2322: Type 'string' is not assignable to type '{ coordinates: [number, number]; address: string; }'.
+lib/data.ts(43,5): error TS2322: Type 'string' is not assignable to type '{ coordinates: [number, number]; address: string; }'.
+lib/data.ts(65,5): error TS2322: Type 'string' is not assignable to type '{ coordinates: [number, number]; address: string; }'.
+lib/data.ts(87,5): error TS2322: Type 'string' is not assignable to type '{ coordinates: [number, number]; address: string; }'.
+lib/data.ts(109,5): error TS2322: Type 'string' is not assignable to type '{ coordinates: [number, number]; address: string; }'.
+lib/data.ts(131,5): error TS2322: Type 'string' is not assignable to type '{ coordinates: [number, number]; address: string; }'.
+lib/mapUtils.ts(15,24): error TS2552: Cannot find name 'getDistance'. Did you mean 'distance'?

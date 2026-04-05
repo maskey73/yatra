@@ -1,0 +1,311 @@
+
+> backend@1.0.0 test
+> jest --detectOpenHandles --runInBand
+
+PASS tests/auth.test.js (5.207 s)
+  ΓùÅ Console
+
+    console.log
+      [EMAIL DEBUG] Creating transporter...
+
+      at log (src/utils/email.js:14:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_USER: SET
+
+      at log (src/utils/email.js:15:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_PASSWORD: SET
+
+      at log (src/utils/email.js:16:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_HOST: smtp.test.com
+
+      at log (src/utils/email.js:17:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_PORT: 587
+
+      at log (src/utils/email.js:18:11)
+
+    console.log
+      [EMAIL DEBUG] Transporter config: { host: 'smtp.test.com', port: 587, secure: false }
+
+      at log (src/utils/email.js:25:11)
+
+    console.error
+      [EMAIL] sendMail failed
+
+      86 |   } catch (error) {
+      87 |     // Keep logs explicit so OTP/email delivery issues are diagnosable quickly.
+    > 88 |     console.error('[EMAIL] sendMail failed');
+         |             ^
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+
+      at error (src/utils/email.js:88:13)
+      at Object.<anonymous>.exports.sendRegistrationOTP (src/controllers/registration-otp.js:62:27)
+
+    console.error
+      [EMAIL] host=smtp.test.com port=587
+
+      87 |     // Keep logs explicit so OTP/email delivery issues are diagnosable quickly.
+      88 |     console.error('[EMAIL] sendMail failed');
+    > 89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+         |             ^
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+      92 |     throw error;
+
+      at error (src/utils/email.js:89:13)
+      at Object.<anonymous>.exports.sendRegistrationOTP (src/controllers/registration-otp.js:62:27)
+
+    console.error
+      [EMAIL] from="Yatra Nepal" <noreply@yatra.test> to=test@example.com
+
+      88 |     console.error('[EMAIL] sendMail failed');
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+    > 90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+         |             ^
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+      92 |     throw error;
+      93 |   }
+
+      at error (src/utils/email.js:90:13)
+      at Object.<anonymous>.exports.sendRegistrationOTP (src/controllers/registration-otp.js:62:27)
+
+    console.error
+      [EMAIL] error=EDNS
+
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+    > 91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+         |             ^
+      92 |     throw error;
+      93 |   }
+      94 | };
+
+      at error (src/utils/email.js:91:13)
+      at Object.<anonymous>.exports.sendRegistrationOTP (src/controllers/registration-otp.js:62:27)
+
+    console.error
+      Registration OTP email delivery failed: getaddrinfo ENOTFOUND smtp.test.com
+
+      85 |       });
+      86 |     } catch (emailError) {
+    > 87 |       console.error('Registration OTP email delivery failed:', emailError.message);
+         |               ^
+      88 |
+      89 |       if (process.env.NODE_ENV !== 'production') {
+      90 |         return res.status(200).json({
+
+      at error (src/controllers/registration-otp.js:87:15)
+
+    console.log
+      [EMAIL DEBUG] Creating transporter...
+
+      at log (src/utils/email.js:14:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_USER: SET
+
+      at log (src/utils/email.js:15:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_PASSWORD: SET
+
+      at log (src/utils/email.js:16:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_HOST: smtp.test.com
+
+      at log (src/utils/email.js:17:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_PORT: 587
+
+      at log (src/utils/email.js:18:11)
+
+    console.log
+      [EMAIL DEBUG] Transporter config: { host: 'smtp.test.com', port: 587, secure: false }
+
+      at log (src/utils/email.js:25:11)
+
+    console.error
+      [EMAIL] sendMail failed
+
+      86 |   } catch (error) {
+      87 |     // Keep logs explicit so OTP/email delivery issues are diagnosable quickly.
+    > 88 |     console.error('[EMAIL] sendMail failed');
+         |             ^
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+
+      at error (src/utils/email.js:88:13)
+      at Object.<anonymous>.exports.register (src/controllers/authController.js:73:7)
+
+    console.error
+      [EMAIL] host=smtp.test.com port=587
+
+      87 |     // Keep logs explicit so OTP/email delivery issues are diagnosable quickly.
+      88 |     console.error('[EMAIL] sendMail failed');
+    > 89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+         |             ^
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+      92 |     throw error;
+
+      at error (src/utils/email.js:89:13)
+      at Object.<anonymous>.exports.register (src/controllers/authController.js:73:7)
+
+    console.error
+      [EMAIL] from="Yatra Nepal" <noreply@yatra.test> to=test@example.com
+
+      88 |     console.error('[EMAIL] sendMail failed');
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+    > 90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+         |             ^
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+      92 |     throw error;
+      93 |   }
+
+      at error (src/utils/email.js:90:13)
+      at Object.<anonymous>.exports.register (src/controllers/authController.js:73:7)
+
+    console.error
+      [EMAIL] error=EDNS
+
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+    > 91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+         |             ^
+      92 |     throw error;
+      93 |   }
+      94 | };
+
+      at error (src/utils/email.js:91:13)
+      at Object.<anonymous>.exports.register (src/controllers/authController.js:73:7)
+
+    console.error
+      Failed to send verification email: getaddrinfo ENOTFOUND smtp.test.com
+
+      77 |       );
+      78 |     } catch (emailError) {
+    > 79 |       console.error('Failed to send verification email:', emailError.message);
+         |               ^
+      80 |     }
+      81 |
+      82 |     // Generate token with user claims
+
+      at error (src/controllers/authController.js:79:15)
+
+    console.log
+      [EMAIL DEBUG] Creating transporter...
+
+      at log (src/utils/email.js:14:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_USER: SET
+
+      at log (src/utils/email.js:15:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_PASSWORD: SET
+
+      at log (src/utils/email.js:16:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_HOST: smtp.test.com
+
+      at log (src/utils/email.js:17:11)
+
+    console.log
+      [EMAIL DEBUG] EMAIL_PORT: 587
+
+      at log (src/utils/email.js:18:11)
+
+    console.log
+      [EMAIL DEBUG] Transporter config: { host: 'smtp.test.com', port: 587, secure: false }
+
+      at log (src/utils/email.js:25:11)
+
+    console.error
+      [EMAIL] sendMail failed
+
+      86 |   } catch (error) {
+      87 |     // Keep logs explicit so OTP/email delivery issues are diagnosable quickly.
+    > 88 |     console.error('[EMAIL] sendMail failed');
+         |             ^
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+
+      at error (src/utils/email.js:88:13)
+      at Object.<anonymous>.exports.requestOTP (src/controllers/authController.js:570:27)
+
+    console.error
+      [EMAIL] host=smtp.test.com port=587
+
+      87 |     // Keep logs explicit so OTP/email delivery issues are diagnosable quickly.
+      88 |     console.error('[EMAIL] sendMail failed');
+    > 89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+         |             ^
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+      92 |     throw error;
+
+      at error (src/utils/email.js:89:13)
+      at Object.<anonymous>.exports.requestOTP (src/controllers/authController.js:570:27)
+
+    console.error
+      [EMAIL] from="Yatra Nepal" <noreply@yatra.test> to=test@example.com
+
+      88 |     console.error('[EMAIL] sendMail failed');
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+    > 90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+         |             ^
+      91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+      92 |     throw error;
+      93 |   }
+
+      at error (src/utils/email.js:90:13)
+      at Object.<anonymous>.exports.requestOTP (src/controllers/authController.js:570:27)
+
+    console.error
+      [EMAIL] error=EDNS
+
+      89 |     console.error(`[EMAIL] host=${process.env.EMAIL_HOST || 'smtp.gmail.com'} port=${process.env.EMAIL_PORT || '587'}`);
+      90 |     console.error(`[EMAIL] from=${mailOptions.from} to=${to}`);
+    > 91 |     console.error(`[EMAIL] error=${error.code || error.message}`);
+         |             ^
+      92 |     throw error;
+      93 |   }
+      94 | };
+
+      at error (src/utils/email.js:91:13)
+      at Object.<anonymous>.exports.requestOTP (src/controllers/authController.js:570:27)
+
+    console.error
+      OTP email delivery failed: getaddrinfo ENOTFOUND smtp.test.com
+
+      594 |       });
+      595 |     } catch (emailError) {
+    > 596 |       console.error('OTP email delivery failed:', emailError.message);
+          |               ^
+      597 |
+      598 |       if (process.env.NODE_ENV !== 'production') {
+      599 |         return res.status(200).json({
+
+      at error (src/controllers/authController.js:596:15)
+
+PASS tests/basic.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        7.245 s, estimated 191 s
+Ran all test suites.

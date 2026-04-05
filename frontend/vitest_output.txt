@@ -1,0 +1,796 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/Singularity-Main/Rahul/Yatra/frontend[39m
+
+ [33mΓ¥»[39m tests/smoke.test.tsx [2m ([22m[2m3 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[33m 308[2mms[22m[39m
+[31m   [33mΓ¥»[31m tests/smoke.test.tsx[2m > [22mSmoke Tests[2m > [22mshould render home page without crashing[39m
+[31m     ΓåÆ [39m
+[31m   [33mΓ¥»[31m tests/smoke.test.tsx[2m > [22mSmoke Tests[2m > [22mshould have proper meta tags[39m
+[31m     ΓåÆ [39m
+[31m   [33mΓ¥»[31m tests/smoke.test.tsx[2m > [22mSmoke Tests[2m > [22mshould render navigation elements[39m
+[31m     ΓåÆ [39m
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 3 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/smoke.test.tsx > Smoke Tests > should render home page without crashing
+{
+  stack: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\act-compat.js:47:25\n' +
+    '    at renderRoot (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:180:26)\n' +
+    '    at Proxy.render (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:271:10)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\tests\\smoke.test.tsx:39:5\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:135:14\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:60:26\n' +
+    '    at runTest (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:781:17)\n' +
+    '    at runSuite (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:909:15)',
+  errors: [
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    }
+  ],
+  stackStr: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\act-compat.js:47:25\n' +
+    '    at renderRoot (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:180:26)\n' +
+    '    at Proxy.render (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:271:10)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\tests\\smoke.test.tsx:39:5\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:135:14\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:60:26\n' +
+    '    at runTest (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:781:17)\n' +
+    '    at runSuite (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:909:15)',
+  nameStr: 'AggregateError',
+  expected: 'undefined',
+  actual: 'undefined',
+  message: '',
+  constructor: 'Function<AggregateError>',
+  name: 'AggregateError',
+  toString: 'Function<toString>',
+  stacks: [
+    {
+      method: 'aggregateErrors',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/react/cjs/react.development.js',
+      line: 551,
+      column: 11
+    },
+    {
+      method: 'process.env.NODE_ENV.exports.act',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/react/cjs/react.development.js',
+      line: 897,
+      column: 24
+    },
+    {
+      method: '',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/act-compat.js',
+      line: 47,
+      column: 25
+    },
+    {
+      method: 'renderRoot',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/pure.js',
+      line: 180,
+      column: 26
+    },
+    {
+      method: 'Proxy.render',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/pure.js',
+      line: 271,
+      column: 10
+    },
+    {
+      method: '',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/tests/smoke.test.tsx',
+      line: 39,
+      column: 5
+    }
+  ]
+}
+ Γ¥» aggregateErrors node_modules/react/cjs/react.development.js:551:11
+ Γ¥» process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:897:24
+ Γ¥» node_modules/@testing-library/react/dist/act-compat.js:47:25
+ Γ¥» renderRoot node_modules/@testing-library/react/dist/pure.js:180:26
+ Γ¥» Proxy.render node_modules/@testing-library/react/dist/pure.js:271:10
+ Γ¥» tests/smoke.test.tsx:39:5
+     37| 
+     38|   it('should render home page without crashing', () => {
+     39|     render(<HomePage />);
+       |     ^
+     40|     expect(screen.getByText(/Yatra/i)).toBeInTheDocument();
+     41|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+Serialized Error: { errors: [ { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' } ] }
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/3]ΓÄ»
+
+ FAIL  tests/smoke.test.tsx > Smoke Tests > should have proper meta tags
+{
+  stack: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\act-compat.js:47:25\n' +
+    '    at renderRoot (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:180:26)\n' +
+    '    at Proxy.render (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:271:10)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\tests\\smoke.test.tsx:44:5\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:135:14\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:60:26\n' +
+    '    at runTest (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:781:17)\n' +
+    '    at runSuite (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:909:15)',
+  errors: [
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    }
+  ],
+  stackStr: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\act-compat.js:47:25\n' +
+    '    at renderRoot (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:180:26)\n' +
+    '    at Proxy.render (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:271:10)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\tests\\smoke.test.tsx:44:5\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:135:14\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:60:26\n' +
+    '    at runTest (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:781:17)\n' +
+    '    at runSuite (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:909:15)',
+  nameStr: 'AggregateError',
+  expected: 'undefined',
+  actual: 'undefined',
+  message: '',
+  constructor: 'Function<AggregateError>',
+  name: 'AggregateError',
+  toString: 'Function<toString>',
+  stacks: [
+    {
+      method: 'aggregateErrors',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/react/cjs/react.development.js',
+      line: 551,
+      column: 11
+    },
+    {
+      method: 'process.env.NODE_ENV.exports.act',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/react/cjs/react.development.js',
+      line: 897,
+      column: 24
+    },
+    {
+      method: '',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/act-compat.js',
+      line: 47,
+      column: 25
+    },
+    {
+      method: 'renderRoot',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/pure.js',
+      line: 180,
+      column: 26
+    },
+    {
+      method: 'Proxy.render',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/pure.js',
+      line: 271,
+      column: 10
+    },
+    {
+      method: '',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/tests/smoke.test.tsx',
+      line: 44,
+      column: 5
+    }
+  ]
+}
+ Γ¥» aggregateErrors node_modules/react/cjs/react.development.js:551:11
+ Γ¥» process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:897:24
+ Γ¥» node_modules/@testing-library/react/dist/act-compat.js:47:25
+ Γ¥» renderRoot node_modules/@testing-library/react/dist/pure.js:180:26
+ Γ¥» Proxy.render node_modules/@testing-library/react/dist/pure.js:271:10
+ Γ¥» tests/smoke.test.tsx:44:5
+     42| 
+     43|   it('should have proper meta tags', () => {
+     44|     render(<HomePage />);
+       |     ^
+     45|     const title = document.querySelector('title');
+     46|     expect(title?.textContent).toContain('Yatra');
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+Serialized Error: { errors: [ { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' } ] }
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/3]ΓÄ»
+
+ FAIL  tests/smoke.test.tsx > Smoke Tests > should render navigation elements
+{
+  stack: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\act-compat.js:47:25\n' +
+    '    at renderRoot (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:180:26)\n' +
+    '    at Proxy.render (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:271:10)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\tests\\smoke.test.tsx:50:5\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:135:14\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:60:26\n' +
+    '    at runTest (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:781:17)\n' +
+    '    at runSuite (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:909:15)',
+  errors: [
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'ReferenceError: IntersectionObserver is not defined\n' +
+        '    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n' +
+        '    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n' +
+        '    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n' +
+        '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)\n' +
+        '    at commitHookLayoutEffects (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13213:11)',
+      message: 'IntersectionObserver is not defined',
+      constructor: 'Function<ReferenceError>',
+      name: 'ReferenceError',
+      toString: 'Function<toString>'
+    }
+  ],
+  stackStr: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\act-compat.js:47:25\n' +
+    '    at renderRoot (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:180:26)\n' +
+    '    at Proxy.render (D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\node_modules\\@testing-library\\react\\dist\\pure.js:271:10)\n' +
+    '    at D:\\Singularity-Main\\Rahul\\Yatra\\frontend\\tests\\smoke.test.tsx:50:5\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:135:14\n' +
+    '    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:60:26\n' +
+    '    at runTest (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:781:17)\n' +
+    '    at runSuite (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@vitest/runner/dist/index.js:909:15)',
+  nameStr: 'AggregateError',
+  expected: 'undefined',
+  actual: 'undefined',
+  message: '',
+  constructor: 'Function<AggregateError>',
+  name: 'AggregateError',
+  toString: 'Function<toString>',
+  stacks: [
+    {
+      method: 'aggregateErrors',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/react/cjs/react.development.js',
+      line: 551,
+      column: 11
+    },
+    {
+      method: 'process.env.NODE_ENV.exports.act',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/react/cjs/react.development.js',
+      line: 897,
+      column: 24
+    },
+    {
+      method: '',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/act-compat.js',
+      line: 47,
+      column: 25
+    },
+    {
+      method: 'renderRoot',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/pure.js',
+      line: 180,
+      column: 26
+    },
+    {
+      method: 'Proxy.render',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/@testing-library/react/dist/pure.js',
+      line: 271,
+      column: 10
+    },
+    {
+      method: '',
+      file: 'D:/Singularity-Main/Rahul/Yatra/frontend/tests/smoke.test.tsx',
+      line: 50,
+      column: 5
+    }
+  ]
+}
+ Γ¥» aggregateErrors node_modules/react/cjs/react.development.js:551:11
+ Γ¥» process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:897:24
+ Γ¥» node_modules/@testing-library/react/dist/act-compat.js:47:25
+ Γ¥» renderRoot node_modules/@testing-library/react/dist/pure.js:180:26
+ Γ¥» Proxy.render node_modules/@testing-library/react/dist/pure.js:271:10
+ Γ¥» tests/smoke.test.tsx:50:5
+     48| 
+     49|   it('should render navigation elements', () => {
+     50|     render(<HomePage />);
+       |     ^
+     51|     // Check for common navigation elements
+     52|     const navElements = document.querySelectorAll('nav, header, [role=ΓÇª
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+Serialized Error: { errors: [ { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' }, { stack: 'ReferenceError: IntersectionObserver is not defined\n    at initIntersectionObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:54:34)\n    at observeIntersection (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/observers.ts:68:39)\n    at InViewFeature.startObserver (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:64:16)\n    at InViewFeature.mount (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/src/motion/features/viewport/index.ts:72:14)\n    at HTMLVisualElement.updateFeatures (file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/motion-dom/src/render/VisualElement.ts:618:29)\n    at file:///D:/Singularity-Main/Rahul/Yatra/frontend/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:94:23\n    at Object.react_stack_bottom_frame (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:25989:20)\n    at runWithFiberInDEV (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:874:13)\n    at commitHookEffectListMount (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13249:29)\n    at commitHookLayoutEffects (D:\Singularity-Main\Rahul\Yatra\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13213:11)', message: 'IntersectionObserver is not defined', constructor: 'Function<ReferenceError>', name: 'ReferenceError', toString: 'Function<toString>' } ] }
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/3]ΓÄ»
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Start at [22m 14:15:42
+[2m   Duration [22m 2.82s[2m (transform 232ms, setup 105ms, collect 1.05s, tests 308ms, environment 581ms, prepare 148ms)[22m
+

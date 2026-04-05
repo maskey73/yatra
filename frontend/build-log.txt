@@ -1,0 +1,59 @@
+Γû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 23.5s
+  Running TypeScript ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/33) ...
+  Generating static pages using 7 workers (8/33) 
+  Generating static pages using 7 workers (16/33) 
+  Generating static pages using 7 workers (24/33) 
+Γ£ô Generating static pages using 7 workers (33/33) in 2.9s
+  Finalizing page optimization ...
+
+Route (app)
+Γöî Γùï /
+Γö£ Γùï /_not-found
+Γö£ Γùï /admin/add-guide
+Γö£ Γùï /admin/analytics
+Γö£ Γùï /admin/bookings
+Γö£ Γùï /admin/dashboard
+Γö£ Γùï /admin/guides
+Γö£ Γùï /admin/map
+Γö£ Γùï /admin/places
+Γö£ Γùï /admin/settings
+Γö£ Γùï /dashboard
+Γö£ Γùï /destinations
+Γö£ ╞Æ /destinations/[slug]
+Γö£ Γùï /forgot-password
+Γö£ Γùï /guide/availability
+Γö£ Γùï /guide/bookings
+Γö£ Γùï /guide/dashboard
+Γö£ Γùï /guide/places
+Γö£ Γùï /guide/profile
+Γö£ ╞Æ /guides/[id]
+Γö£ Γùï /login
+Γö£ Γùï /login-otp
+Γö£ ╞Æ /places/[id]
+Γö£ Γùï /register
+Γö£ ╞Æ /reset-password/[token]
+Γö£ Γùï /unauthorized
+Γö£ Γùï /user/bookings
+Γö£ Γùï /user/bookings/payment-failure
+Γö£ Γùï /user/bookings/payment-success
+Γö£ Γùï /user/dashboard
+Γö£ Γùï /user/explore
+Γö£ Γùï /user/guides
+Γö£ Γùï /user/places
+Γö£ Γùï /user/profile
+Γö£ Γùï /user/trips
+Γö£ Γùï /user/wishlist
+Γöö ╞Æ /verify-email/[token]
+
+
+╞Æ Proxy (Middleware)
+
+Γùï  (Static)   prerendered as static content
+╞Æ  (Dynamic)  server-rendered on demand
+

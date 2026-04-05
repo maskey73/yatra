@@ -1,0 +1,209 @@
+FAIL tests/auth.test.js (121.807 s)
+  Authentication Security Tests
+    POST /api/auth/register
+      ├ù should enforce default tourist role and reject role escalation (20018 ms)
+      ├ù should prevent registration without email verification (20023 ms)
+    POST /api/auth/login
+      ├ù should reject login for suspended users (20025 ms)
+      ├ù should reject login for unverified users (non-admin) (20012 ms)
+      ├ù should allow login for unverified admin users (20015 ms)
+    POST /api/auth/verify-otp
+      ├ù should reject OTP login for suspended users (20022 ms)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/register ΓÇ║ should enforce default tourist role and reject role escalation
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       5 |
+       6 | describe('Authentication Security Tests', () => {
+    >  7 |   beforeEach(async () => {
+         |   ^
+       8 |     // Clean up test data
+       9 |     await User.deleteMany({});
+      10 |     await OTPModel.deleteMany({});
+
+      at beforeEach (tests/auth.test.js:7:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/register ΓÇ║ should enforce default tourist role and reject role escalation
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      11 |   });
+      12 |
+    > 13 |   afterEach(async () => {
+         |   ^
+      14 |     // Clean up after each test
+      15 |     await User.deleteMany({});
+      16 |     await OTPModel.deleteMany({});
+
+      at afterEach (tests/auth.test.js:13:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/register ΓÇ║ should prevent registration without email verification
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       5 |
+       6 | describe('Authentication Security Tests', () => {
+    >  7 |   beforeEach(async () => {
+         |   ^
+       8 |     // Clean up test data
+       9 |     await User.deleteMany({});
+      10 |     await OTPModel.deleteMany({});
+
+      at beforeEach (tests/auth.test.js:7:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/register ΓÇ║ should prevent registration without email verification
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      11 |   });
+      12 |
+    > 13 |   afterEach(async () => {
+         |   ^
+      14 |     // Clean up after each test
+      15 |     await User.deleteMany({});
+      16 |     await OTPModel.deleteMany({});
+
+      at afterEach (tests/auth.test.js:13:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should reject login for suspended users
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       5 |
+       6 | describe('Authentication Security Tests', () => {
+    >  7 |   beforeEach(async () => {
+         |   ^
+       8 |     // Clean up test data
+       9 |     await User.deleteMany({});
+      10 |     await OTPModel.deleteMany({});
+
+      at beforeEach (tests/auth.test.js:7:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should reject login for suspended users
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      11 |   });
+      12 |
+    > 13 |   afterEach(async () => {
+         |   ^
+      14 |     // Clean up after each test
+      15 |     await User.deleteMany({});
+      16 |     await OTPModel.deleteMany({});
+
+      at afterEach (tests/auth.test.js:13:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should reject login for unverified users (non-admin)
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       5 |
+       6 | describe('Authentication Security Tests', () => {
+    >  7 |   beforeEach(async () => {
+         |   ^
+       8 |     // Clean up test data
+       9 |     await User.deleteMany({});
+      10 |     await OTPModel.deleteMany({});
+
+      at beforeEach (tests/auth.test.js:7:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should reject login for unverified users (non-admin)
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      11 |   });
+      12 |
+    > 13 |   afterEach(async () => {
+         |   ^
+      14 |     // Clean up after each test
+      15 |     await User.deleteMany({});
+      16 |     await OTPModel.deleteMany({});
+
+      at afterEach (tests/auth.test.js:13:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should allow login for unverified admin users
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       5 |
+       6 | describe('Authentication Security Tests', () => {
+    >  7 |   beforeEach(async () => {
+         |   ^
+       8 |     // Clean up test data
+       9 |     await User.deleteMany({});
+      10 |     await OTPModel.deleteMany({});
+
+      at beforeEach (tests/auth.test.js:7:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/login ΓÇ║ should allow login for unverified admin users
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      11 |   });
+      12 |
+    > 13 |   afterEach(async () => {
+         |   ^
+      14 |     // Clean up after each test
+      15 |     await User.deleteMany({});
+      16 |     await OTPModel.deleteMany({});
+
+      at afterEach (tests/auth.test.js:13:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/verify-otp ΓÇ║ should reject OTP login for suspended users
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       5 |
+       6 | describe('Authentication Security Tests', () => {
+    >  7 |   beforeEach(async () => {
+         |   ^
+       8 |     // Clean up test data
+       9 |     await User.deleteMany({});
+      10 |     await OTPModel.deleteMany({});
+
+      at beforeEach (tests/auth.test.js:7:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+  ΓùÅ Authentication Security Tests ΓÇ║ POST /api/auth/verify-otp ΓÇ║ should reject OTP login for suspended users
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      11 |   });
+      12 |
+    > 13 |   afterEach(async () => {
+         |   ^
+      14 |     // Clean up after each test
+      15 |     await User.deleteMany({});
+      16 |     await OTPModel.deleteMany({});
+
+      at afterEach (tests/auth.test.js:13:3)
+      at Object.describe (tests/auth.test.js:6:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 6 total
+Snapshots:   0 total
+Time:        121.905 s, estimated 143 s
+Ran all test suites matching /tests\\auth.test.js/i.
