@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import api from '@/lib/api';
+import api, { cachedGet } from '@/lib/api';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -60,8 +60,8 @@ export default function ExplorePage() {
 
     setErrorMessage('');
     try {
-      const response = await api.get('/destinations');
-      const rawData = (response.data?.data || []) as DestinationApi[];
+      const response = await cachedGet<{ data?: DestinationApi[] }>('/destinations', showRefreshing);
+      const rawData = (response.data || []) as DestinationApi[];
 
       let invalidCoordinatesCount = 0;
       const normalized: ExploreMarker[] = rawData
@@ -221,42 +221,33 @@ export default function ExplorePage() {
 
   return (
     <div className="space-y-4 pb-6">
-      <div className="premium-hero p-5 md:p-7">
-        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <Badge className="mb-3 border-white/25 bg-white/15 text-white backdrop-blur">
-              <Sparkles className="mr-1 h-3.5 w-3.5" />
-              Live Explore Experience
-            </Badge>
-            <h1 className="premium-heading flex items-center gap-2 text-2xl font-bold md:text-4xl">
-              <Compass className="h-6 w-6 text-emerald-300" />
-              Explore Nepal
-            </h1>
-            <p className="mt-2 text-sm text-white/85 md:text-base">
-              Discover destinations, compare ratings, and plan comfortable travel with better map clarity.
-            </p>
-            <p className="mt-1 text-xs text-white/70">
-              Last updated: {lastUpdated ? lastUpdated.toLocaleTimeString() : 'just now'}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Badge variant="secondary" className="justify-center bg-white/15 py-1.5 text-white">
-              Total: {stats.total}
-            </Badge>
-            <Badge variant="secondary" className="justify-center bg-white/15 py-1.5 text-white">
-              Showing: {stats.filtered}
-            </Badge>
-            <Badge variant="secondary" className="justify-center bg-white/15 py-1.5 text-white">
-              Categories: {stats.categories}
-            </Badge>
-            <Badge variant="secondary" className="justify-center bg-white/15 py-1.5 text-white">
-              ⭐ {stats.avgRating.toFixed(1)}
-            </Badge>
-          </div>
+      <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Discover</p>
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
+            <Compass className="h-6 w-6 text-primary" />
+            Explore Nepal
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Discover destinations, compare ratings, and plan your perfect adventure.
+          </p>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { label: 'Total',      value: stats.total },
+            { label: 'Showing',    value: stats.filtered },
+            { label: 'Categories', value: stats.categories },
+            { label: 'Avg Rating', value: `⭐ ${stats.avgRating.toFixed(1)}` },
+          ].map((c) => (
+            <div key={c.label} className="flex flex-col rounded-xl p-3 ring-1 bg-muted/40 ring-border/60">
+              <span className="text-xl font-bold tabular-nums text-foreground">{c.value}</span>
+              <span className="mt-0.5 text-xs font-medium text-muted-foreground">{c.label}</span>
+            </div>
+          ))}
         </div>
       </div>
 
-      <Card className="premium-surface border-border/70">
+      <Card className="border border-border/60 shadow-sm">
         <CardContent className="p-4 md:p-5">
           <div className="mt-4 grid gap-2 md:grid-cols-[1fr_180px_auto_auto]">
             <div className="relative">
@@ -311,7 +302,7 @@ export default function ExplorePage() {
       </Card>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <Card className="premium-surface overflow-hidden">
+        <Card className="border border-border/60 shadow-sm overflow-hidden">
           <div className="h-[60vh] min-h-[420px] w-full lg:h-[70vh]">
             <UserExploreMap
               markers={filteredDestinations}
@@ -324,7 +315,7 @@ export default function ExplorePage() {
 
         <div className="space-y-4">
           {selectedDestination ? (
-            <Card className="premium-surface">
+            <Card className="border border-border/60 shadow-sm">
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg">{selectedDestination.name}</CardTitle>
               </CardHeader>
@@ -365,14 +356,14 @@ export default function ExplorePage() {
               </CardContent>
             </Card>
           ) : (
-            <Card className="premium-surface">
+            <Card className="border border-border/60 shadow-sm">
               <CardContent className="py-10 text-center text-sm text-muted-foreground">
                 Select a destination from map or list to view details.
               </CardContent>
             </Card>
           )}
 
-          <Card className="premium-surface">
+          <Card className="border border-border/60 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Destination List</CardTitle>
             </CardHeader>

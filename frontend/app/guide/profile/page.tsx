@@ -6,228 +6,224 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { Star, MapPin, Languages, Banknote, KeyRound, Loader2 } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import {
+  Star, MapPin, Banknote, KeyRound, Loader2, Languages,
+  User, Phone, Briefcase, CheckCircle, Edit3, Save, X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/api';
+import Link from 'next/link';
+
+interface FormData {
+  name:            string;
+  bio:             string;
+  pricePerDay:     number;
+  languages:       string;   // comma-separated
+  specializations: string;   // comma-separated
+  experience:      string;
+  phone:           string;
+  location:        string;
+}
 
 export default function GuideProfilePage() {
   const auth = useContext(AuthContext);
-  const [editing, setEditing] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [resetRequesting, setResetRequesting] = useState(false);
-  const [resetMessage, setResetMessage] = useState('');
-  const [resetSent, setResetSent] = useState(false);
+  const u    = auth?.user;
 
-  const handleRequestPasswordReset = async () => {
-    setResetRequesting(true);
-    try {
-      await api.post('/auth/request-password-reset', { message: resetMessage });
-      toast.success('Password reset request sent to admin!');
-      setResetSent(true);
-      setResetMessage('');
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to send request');
-    } finally {
-      setResetRequesting(false);
-    }
-  };
-  
-  const [formData, setFormData] = useState({
-    name: auth?.user?.name || '',
-    bio: '',
-    pricePerDay: 0,
-    languages: [] as string[],
-    specializations: [] as string[],
-    experience: '',
+  const [editing,  setEditing]  = useState(false);
+  const [loading,  setLoading]  = useState(false);
+  const [resetStep, setResetStep] = useState<'idle'|'sending'|'sent'>('idle');
+  const [resetNote, setResetNote] = useState('');
+
+  const buildForm = (): FormData => ({
+    name:            u?.name                   ?? '',
+    bio:             u?.bio                    ?? '',
+    pricePerDay:     u?.pricePerDay            ?? 0,
+    languages:       (u?.languages ?? []).map(l => l.name).join(', '),
+    specializations: (u?.specializations ?? []).join(', '),
+    experience:      u?.experience             ?? '',
+    phone:           u?.phone                  ?? '',
+    location:        u?.location               ?? '',
   });
 
-  useEffect(() => {
-    if (auth?.user) {
-      setFormData({
-        name: auth.user.name || '',
-        bio: auth.user.bio || '',
-        pricePerDay: auth.user.pricePerDay || 0,
-        languages: auth.user.languages?.map((l) => l.name).join(', ') || '',
-        specializations: auth.user.specializations?.join(', ') || '',
-        experience: auth.user.experience || '',
-      } as any);
-    }
-  }, [auth?.user]);
+  const [form, setForm] = useState<FormData>(buildForm);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    if (u) setForm(buildForm());
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [u]);
+
+  const patch = (k: keyof FormData, v: string | number) =>
+    setForm(prev => ({ ...prev, [k]: v }));
+
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    
     try {
       await api.put('/auth/me', {
-        name: formData.name,
-        bio: formData.bio,
-        pricePerDay: Number(formData.pricePerDay),
-        languages: (formData.languages as any)
-          .split(',')
-          .map((l: string) => ({ name: l.trim(), code: l.trim().substring(0, 2).toLowerCase() })),
-        specializations: (formData.specializations as any).split(',').map((s: string) => s.trim()),
-        experience: formData.experience,
+        name:            form.name.trim(),
+        bio:             form.bio.trim(),
+        pricePerDay:     Number(form.pricePerDay),
+        languages:       form.languages.split(',').map(l => l.trim()).filter(Boolean)
+                           .map(l => ({ name: l, code: l.slice(0, 2).toLowerCase() })),
+        specializations: form.specializations.split(',').map(s => s.trim()).filter(Boolean),
+        experience:      form.experience.trim(),
+        phone:           form.phone.trim(),
+        location:        form.location.trim(),
       });
-      
       await auth?.refreshUser();
-      toast.success('Profile updated successfully!');
+      toast.success('Profile updated!');
       setEditing(false);
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to update profile');
+    } catch (err: any) {
+      toast.error(err.response?.data?.message ?? 'Failed to update profile');
     } finally {
       setLoading(false);
     }
   };
 
+  const handleCancel = () => { setForm(buildForm()); setEditing(false); };
+
+  const handleRequestReset = async () => {
+    setResetStep('sending');
+    try {
+      await api.post('/auth/request-password-reset', { message: resetNote });
+      toast.success('Reset request sent to admin!');
+      setResetStep('sent');
+      setResetNote('');
+    } catch (err: any) {
+      toast.error(err.response?.data?.message ?? 'Failed to send request');
+      setResetStep('idle');
+    }
+  };
+
+  /* ── stat bar ── */
+  const stats = [
+    { icon: Star,     label: 'Rating',      value: `${(u?.rating ?? 0).toFixed(1)} / 5`              },
+    { icon: MapPin,   label: 'Total Trips', value: u?.totalTrips  ?? 0                               },
+    { icon: Banknote, label: 'Per Day',     value: `Rs. ${(u?.pricePerDay ?? 0).toLocaleString()}`   },
+    { icon: User,     label: 'Reviews',     value: u?.reviewCount ?? 0                               },
+  ];
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-20 lg:pb-8 max-w-2xl">
+
+      {/* ── Page header ── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-bold">My Profile</h1>
-          <p className="text-muted-foreground mt-1">Manage your guide information</p>
+          <h1 className="text-3xl font-bold tracking-tight">My Profile</h1>
+          <p className="text-sm text-muted-foreground mt-1">Your public guide card seen by travellers</p>
         </div>
         {!editing && (
-          <Button onClick={() => setEditing(true)}>Edit Profile</Button>
+          <Button onClick={() => setEditing(true)} variant="outline" className="gap-2">
+            <Edit3 className="h-4 w-4" />Edit
+          </Button>
         )}
       </div>
 
-      {/* Stats Overview */}
-      <div className="grid md:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="bg-secondary/10 p-3 rounded-lg">
-              <Star className="h-6 w-6 text-secondary" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold">{auth?.user?.rating || 0}/5</p>
-              <p className="text-sm text-muted-foreground">Rating</p>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="bg-info/10 p-3 rounded-lg">
-              <MapPin className="h-6 w-6 text-info" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold">{auth?.user?.totalTrips || 0}</p>
-              <p className="text-sm text-muted-foreground">Total Trips</p>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="bg-success/10 p-3 rounded-lg">
-              <Banknote className="h-6 w-6 text-success" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold">Rs. {((auth?.user as any)?.pricePerDay || 0).toLocaleString()}</p>
-              <p className="text-sm text-muted-foreground">Per Day</p>
-            </div>
-          </CardContent>
-        </Card>
+      {/* ── Stat cards ── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {stats.map(s => {
+          const Icon = s.icon;
+          return (
+            <Card key={s.label} className="border-border/60 shadow-sm">
+              <CardContent className="p-4 flex flex-col items-center text-center gap-1">
+                <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center mb-1">
+                  <Icon className="h-4 w-4 text-primary" />
+                </div>
+                <p className="text-lg font-bold tabular-nums">{s.value}</p>
+                <p className="text-xs text-muted-foreground">{s.label}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
-      {/* Profile Form */}
-      <Card>
-        <CardHeader>
+      {/* ── Verification badge ── */}
+      {(u as any)?.verified && (
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/20 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
+          <CheckCircle className="h-4 w-4 shrink-0" />
+          <span>Your account is verified by admin. You appear in guide listings.</span>
+        </div>
+      )}
+
+      {/* ── Profile form ── */}
+      <Card className="border-border/60 shadow-sm">
+        <CardHeader className="pb-4">
           <CardTitle>Profile Information</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="text-sm font-medium">Full Name</label>
-              <Input
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                disabled={!editing}
-                required
-              />
+          <form onSubmit={handleSave} className="space-y-5">
+
+            <Field label="Full Name" icon={User} required>
+              <Input value={form.name} onChange={e => patch('name', e.target.value)}
+                disabled={!editing} placeholder="Your full name" required />
+            </Field>
+
+            <Field label="Bio" icon={Edit3}>
+              <Textarea value={form.bio} onChange={e => patch('bio', e.target.value)}
+                disabled={!editing} rows={4}
+                placeholder="Tell travellers about your guiding style and experience…" />
+            </Field>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Field label="Price Per Day (Rs.)" icon={Banknote} required>
+                <Input type="number" min={0} value={form.pricePerDay || ''}
+                  onChange={e => patch('pricePerDay', Number(e.target.value))}
+                  disabled={!editing} placeholder="e.g. 3500" required />
+              </Field>
+              <Field label="Experience" icon={Briefcase}>
+                <Input value={form.experience} onChange={e => patch('experience', e.target.value)}
+                  disabled={!editing} placeholder="e.g. 5+ years trekking" />
+              </Field>
             </div>
 
-            <div>
-              <label className="text-sm font-medium">Bio</label>
-              <Textarea
-                value={formData.bio}
-                onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                disabled={!editing}
-                rows={4}
-                placeholder="Tell tourists about yourself and your guiding experience..."
-              />
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Field label="Phone" icon={Phone}>
+                <Input value={form.phone} onChange={e => patch('phone', e.target.value)}
+                  disabled={!editing} placeholder="10-digit number" maxLength={10} />
+              </Field>
+              <Field label="Location / Base City" icon={MapPin}>
+                <Input value={form.location} onChange={e => patch('location', e.target.value)}
+                  disabled={!editing} placeholder="e.g. Pokhara, Nepal" />
+              </Field>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-4">
-              <div>
-                <label className="text-sm font-medium">Price Per Day ($)</label>
-                <Input
-                  type="number"
-                  value={formData.pricePerDay}
-                  onChange={(e) => setFormData({ ...formData, pricePerDay: Number(e.target.value) })}
-                  disabled={!editing}
-                  min="0"
-                />
-              </div>
+            <Field label="Languages (comma-separated)" icon={Languages}>
+              <Input value={form.languages} onChange={e => patch('languages', e.target.value)}
+                disabled={!editing} placeholder="e.g. English, Nepali, Hindi" />
+              {!editing && form.languages && (
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {form.languages.split(',').map(l => l.trim()).filter(Boolean).map(l => (
+                    <Badge key={l} variant="secondary" className="text-xs">{l}</Badge>
+                  ))}
+                </div>
+              )}
+            </Field>
 
-              <div>
-                <label className="text-sm font-medium">Experience</label>
-                <Input
-                  value={formData.experience}
-                  onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                  disabled={!editing}
-                  placeholder="e.g., 5+ years"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-sm font-medium">Languages (comma-separated)</label>
-              <Input
-                value={formData.languages}
-                onChange={(e) => setFormData({ ...formData, languages: e.target.value as any })}
-                disabled={!editing}
-                placeholder="e.g., English, Nepali, Hindi"
-              />
-            </div>
-
-            <div>
-              <label className="text-sm font-medium">Specializations (comma-separated)</label>
-              <Input
-                value={formData.specializations}
-                onChange={(e) => setFormData({ ...formData, specializations: e.target.value as any })}
-                disabled={!editing}
-                placeholder="e.g., Trekking, Cultural Tours, Wildlife"
-              />
-            </div>
+            <Field label="Specializations (comma-separated)" icon={Briefcase}>
+              <Input value={form.specializations} onChange={e => patch('specializations', e.target.value)}
+                disabled={!editing} placeholder="e.g. Trekking, Cultural Tours, Wildlife" />
+              {!editing && form.specializations && (
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {form.specializations.split(',').map(s => s.trim()).filter(Boolean).map(s => (
+                    <Badge key={s} variant="outline" className="text-xs">{s}</Badge>
+                  ))}
+                </div>
+              )}
+            </Field>
 
             {editing && (
               <>
                 <Separator />
                 <div className="flex gap-2 justify-end">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setEditing(false);
-                      setFormData({
-                        name: auth?.user?.name || '',
-                        bio: (auth?.user as any)?.bio || '',
-                        pricePerDay: (auth?.user as any)?.pricePerDay || 0,
-                        languages: (auth?.user as any)?.languages?.map((l: any) => l.name).join(', ') || '',
-                        specializations: (auth?.user as any)?.specializations?.join(', ') || '',
-                        experience: (auth?.user as any)?.experience || '',
-                      } as any);
-                    }}
-                    disabled={loading}
-                  >
-                    Cancel
+                  <Button type="button" variant="outline" onClick={handleCancel} disabled={loading}>
+                    <X className="h-4 w-4 mr-1.5" />Cancel
                   </Button>
                   <Button type="submit" disabled={loading}>
-                    {loading ? 'Saving...' : 'Save Changes'}
+                    {loading
+                      ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Saving…</>
+                      : <><Save className="h-4 w-4 mr-1.5" />Save Changes</>}
                   </Button>
                 </div>
               </>
@@ -236,67 +232,90 @@ export default function GuideProfilePage() {
         </CardContent>
       </Card>
 
-      {/* Password Reset Request */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5" />
-            Password Reset
+      {/* ── Quick links ── */}
+      <div className="grid sm:grid-cols-2 gap-3">
+        <Link href="/guide/reviews">
+          <Card className="border-border/60 shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer">
+            <CardContent className="flex items-center gap-3 p-4">
+              <div className="h-9 w-9 rounded-lg bg-amber-50 flex items-center justify-center">
+                <Star className="h-4 w-4 text-amber-500" />
+              </div>
+              <div>
+                <p className="font-medium text-sm">View Reviews</p>
+                <p className="text-xs text-muted-foreground">{u?.reviewCount ?? 0} review{(u?.reviewCount ?? 0) !== 1 ? 's' : ''}</p>
+
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/guide/earnings">
+          <Card className="border-border/60 shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer">
+            <CardContent className="flex items-center gap-3 p-4">
+              <div className="h-9 w-9 rounded-lg bg-emerald-50 flex items-center justify-center">
+                <Banknote className="h-4 w-4 text-emerald-600" />
+              </div>
+              <div>
+                <p className="font-medium text-sm">Earnings & Payouts</p>
+                <p className="text-xs text-muted-foreground">View commission breakdown</p>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+      </div>
+
+      {/* ── Password reset ── */}
+      <Card className="border-border/60 shadow-sm">
+        <CardHeader className="pb-4">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <KeyRound className="h-4 w-4" />Password Reset
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {resetSent ? (
-            <div className="text-center py-4">
-              <div className="h-12 w-12 mx-auto rounded-full bg-success/10 flex items-center justify-center mb-3">
-                <KeyRound className="h-6 w-6 text-success" />
+          {resetStep === 'sent' ? (
+            <div className="text-center py-4 space-y-2">
+              <div className="h-11 w-11 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle className="h-5 w-5 text-emerald-600" />
               </div>
-              <p className="font-medium text-success">Request Sent!</p>
-              <p className="text-sm text-muted-foreground mt-1">
-                An admin will reset your password and you&apos;ll be notified.
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-3"
-                onClick={() => setResetSent(false)}
-              >
-                Send Another Request
+              <p className="font-medium text-emerald-700">Request sent!</p>
+              <p className="text-sm text-muted-foreground">An admin will process your reset and notify you.</p>
+              <Button variant="outline" size="sm" className="mt-2" onClick={() => setResetStep('idle')}>
+                Send another
               </Button>
             </div>
           ) : (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                Forgot your password? Send a reset request to the admin. They will set a new password for you.
+                Can't log in? Submit a reset request to the admin. They'll set a new temporary password.
               </p>
               <div>
-                <label className="text-sm font-medium">Reason (optional)</label>
-                <Input
-                  value={resetMessage}
-                  onChange={(e) => setResetMessage(e.target.value)}
-                  placeholder="e.g., I forgot my password"
-                />
+                <label className="text-xs font-medium text-muted-foreground">Reason (optional)</label>
+                <Input value={resetNote} onChange={e => setResetNote(e.target.value)}
+                  placeholder="e.g. Forgot my password" className="mt-1" />
               </div>
-              <Button
-                onClick={handleRequestPasswordReset}
-                disabled={resetRequesting}
-                variant="outline"
-              >
-                {resetRequesting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <KeyRound className="h-4 w-4 mr-2" />
-                    Request Password Reset
-                  </>
-                )}
+              <Button onClick={handleRequestReset} disabled={resetStep === 'sending'} variant="outline">
+                {resetStep === 'sending'
+                  ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Sending…</>
+                  : <><KeyRound className="h-4 w-4 mr-2" />Request Password Reset</>}
               </Button>
             </div>
           )}
         </CardContent>
       </Card>
+    </div>
+  );
+}
+
+/* ── tiny form-field wrapper ── */
+function Field({ label, icon: Icon, required, children }: {
+  label: string; icon: React.ElementType; required?: boolean; children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label className="flex items-center gap-1.5 text-sm font-medium mb-1.5">
+        <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+        {label}{required && <span className="text-destructive">*</span>}
+      </label>
+      {children}
     </div>
   );
 }

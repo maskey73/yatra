@@ -47,11 +47,9 @@ exports.getDestinations = async (req, res) => {
     if (region) query.region = region;
     if (difficulty) query.difficulty = difficulty;
     if (search) {
-      const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      query.$or = [
-        { name: { $regex: escapedSearch, $options: 'i' } },
-        { description: { $regex: escapedSearch, $options: 'i' } }
-      ];
+      // M-3: Use $text (text index) instead of $regex (full-collection scan)
+      // Note: $text is word-boundary aware and case/diacritic insensitive by default.
+      query.$text = { $search: search.slice(0, 100) };
     }
 
     // Build query with limit
@@ -287,15 +285,12 @@ exports.searchDestinations = async (req, res) => {
       });
     }
 
-    const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // M-3: Use $text (text index) instead of $regex (full-collection scan).
+    // Limit the query length server-side to prevent abuse.
+    const searchQuery = q.slice(0, 100);
     const destinations = await Destination.find({
       published: true,
-      $or: [
-        { name: { $regex: escapedQ, $options: 'i' } },
-        { description: { $regex: escapedQ, $options: 'i' } },
-        { shortDescription: { $regex: escapedQ, $options: 'i' } },
-        { 'location.address': { $regex: escapedQ, $options: 'i' } }
-      ]
+      $text: { $search: searchQuery }
     }).limit(20);
 
     res.status(200).json({

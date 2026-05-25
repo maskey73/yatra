@@ -43,10 +43,14 @@ const normalizeEsewaPayload = (value = '') => {
   return normalized + '='.repeat(4 - padLength);
 };
 
+// M-5: Always run timingSafeEqual on equal-length padded buffers.
+// The old early-exit on differing lengths revealed whether the attacker's input
+// was the correct length, slightly weakening the timing-safe guarantee.
 const safeEquals = (a, b) => {
-  const left = Buffer.from(String(a));
-  const right = Buffer.from(String(b));
-  if (left.length !== right.length) return false;
+  const left  = Buffer.alloc(64);
+  const right = Buffer.alloc(64);
+  Buffer.from(String(a)).copy(left);
+  Buffer.from(String(b)).copy(right);
   return crypto.timingSafeEqual(left, right);
 };
 
@@ -190,17 +194,13 @@ exports.verifyPayment = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Booking not found for this payment' });
     }
 
-    // Keep the auth check when a user session is present, but do not require it.
-    if (req.user) {
-      const userId = req.user.id;
-      const userRole = req.user.role;
-
-      if (booking.tourist.toString() !== userId && userRole !== 'admin') {
-        return res.status(403).json({
-          success: false,
-          message: 'Not authorized to verify payment for this booking'
-        });
-      }
+    // SECURITY: Enforce that the caller is the booking tourist or an admin.
+    // Route now requires full auth, so req.user is always present.
+    if (booking.tourist.toString() !== req.user.id && req.user.role !== 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Not authorized to verify payment for this booking'
+      });
     }
 
     // Check eSewa status

@@ -201,7 +201,7 @@ export default function DestinationsPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="premium-heading text-2xl font-bold text-foreground">Discover Nepal</h1>
+            <h1 className="text-2xl font-bold text-foreground">Discover Nepal</h1>
             <p className="text-sm text-muted-foreground">{filtered.length} destinations found</p>
           </div>
         </div>
@@ -211,7 +211,7 @@ export default function DestinationsPage() {
         <div className="flex gap-8">
           {/* Desktop filters */}
           <aside className="hidden w-64 shrink-0 lg:block">
-            <div className="premium-surface sticky top-24 rounded-xl p-6">
+            <div className="sticky top-24 rounded-xl border border-border/60 shadow-sm p-6">
               <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Filters</h3>
               <div className="mt-4">
                 <FilterPanel
@@ -296,7 +296,7 @@ export default function DestinationsPage() {
                 {filtered.map((dest) => (
                   <Card
                     key={dest._id}
-                    className="group premium-surface overflow-hidden border-border transition-all hover:shadow-lg hover:-translate-y-1"
+                    className="group border border-border/60 overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image

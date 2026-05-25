@@ -22,13 +22,13 @@ interface Destination {
 
 const getCategoryColor = (category: string) => {
   const colors: Record<string, string> = {
-    Adventure: "bg-accent text-accent-foreground",
-    Nature: "bg-primary text-primary-foreground",
-    Religious: "bg-muted-foreground text-background",
-    Cultural: "bg-info text-info-foreground",
-    Urban: "bg-foreground text-background",
+    Adventure: "bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300",
+    Nature: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+    Religious: "bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300",
+    Cultural: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+    Urban: "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300",
   }
-  return colors[category] || "bg-primary text-primary-foreground"
+  return colors[category] || "bg-primary/10 text-primary"
 }
 
 const getDestinationImage = (name: string): string => {
@@ -91,8 +91,8 @@ export function FeaturedDestinations() {
 
   return (
     <section id="destinations" className="relative bg-background py-24 lg:py-32 overflow-hidden">
-      {/* Background accents */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(220,38,38,0.04),transparent_50%)]" />
+      {/* Background accents — navy tones */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,hsl(228_62%_25%_/_0.06),transparent_50%)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
         <div className="flex items-end justify-between">
@@ -210,7 +210,7 @@ export function FeaturedDestinations() {
                       <p className="mt-1 text-sm text-muted-foreground">{dest.location?.address}</p>
                       <div className="mt-4 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <Star className="h-4 w-4 fill-secondary text-secondary" />
+                          <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                           <span className="text-sm font-semibold text-foreground">{dest.rating}</span>
                           <span className="text-xs text-muted-foreground">({dest.reviewCount})</span>
                         </div>

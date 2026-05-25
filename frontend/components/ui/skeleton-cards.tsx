@@ -110,13 +110,13 @@ function PortalHeroSkeleton({
   theme: 'user' | 'guide' | 'admin';
 }) {
   const themeGlow: Record<'user' | 'guide' | 'admin', string> = {
-    user: 'from-emerald-500/25 to-cyan-500/20',
+    user: 'from-emerald-700/25 to-emerald-500/20',
     guide: 'from-blue-500/25 to-violet-500/20',
     admin: 'from-amber-500/20 to-rose-500/20',
   };
 
   return (
-    <div className={`premium-hero p-6 md:p-8`}>
+    <div className={`rounded-xl border border-border/60 bg-muted/30 p-6 md:p-8`}>
       <div className={`absolute inset-0 bg-gradient-to-br ${themeGlow[theme]} opacity-70`} />
       <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-3">
@@ -161,7 +161,7 @@ function PortalStatsSkeleton() {
 function PortalContentSkeleton() {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
-      <Card className="premium-surface lg:col-span-2">
+      <Card className="border border-border/60 shadow-sm lg:col-span-2">
         <CardHeader>
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-4 w-72" />
@@ -172,7 +172,7 @@ function PortalContentSkeleton() {
           ))}
         </CardContent>
       </Card>
-      <Card className="premium-surface">
+      <Card className="border border-border/60 shadow-sm">
         <CardHeader>
           <Skeleton className="h-6 w-36" />
           <Skeleton className="h-4 w-40" />

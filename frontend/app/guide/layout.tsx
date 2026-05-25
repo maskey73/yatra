@@ -9,28 +9,54 @@ import { AppShell } from '@/components/layout/AppShell';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { AppContent } from '@/components/layout/AppContent';
+import { BottomTabBar } from '@/components/layout/BottomTabBar';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { GuidePortalSkeleton } from '@/components/ui/skeleton-cards';
 import { Switch } from '@/components/ui/switch';
-import { BookOpen, Calendar, LayoutDashboard, MapPin, User, Wifi, WifiOff } from 'lucide-react';
+import {
+  BookOpen,
+  Calendar,
+  LayoutDashboard,
+  LocateFixed,
+  MapPin,
+  Star,
+  User,
+  Wallet,
+  Wifi,
+  WifiOff,
+} from 'lucide-react';
 
 const guideNavItems = [
-  { href: '/guide/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/guide/bookings', label: 'Bookings', icon: BookOpen },
-  { href: '/guide/availability', label: 'Availability', icon: Calendar },
-  { href: '/guide/places', label: 'My Places', icon: MapPin },
-  { href: '/guide/profile', label: 'Profile', icon: User },
+  { href: '/guide/dashboard',   label: 'Dashboard',   icon: LayoutDashboard },
+  { href: '/guide/bookings',    label: 'Bookings',     icon: BookOpen },
+  { href: '/guide/live',        label: 'Live Trips',   icon: LocateFixed },
+  { href: '/guide/earnings',    label: 'Earnings',     icon: Wallet },
+  { href: '/guide/reviews',     label: 'Reviews',      icon: Star },
+  { href: '/guide/availability',label: 'Availability', icon: Calendar },
+  { href: '/guide/places',      label: 'My Places',    icon: MapPin },
+  { href: '/guide/profile',     label: 'Profile',      icon: User },
 ];
 
+const pageMeta: Record<string, string> = {
+  '/guide/dashboard':    'Requests, earnings, and profile health',
+  '/guide/bookings':     'Manage incoming and active trips',
+  '/guide/live':         'Monitor traveller location and SOS alerts',
+  '/guide/earnings':     'Commission breakdown and payout requests',
+  '/guide/reviews':      'What travellers say about you',
+  '/guide/availability': 'Control when travellers can book you',
+  '/guide/places':       'Destinations you currently cover',
+  '/guide/profile':      'Public profile and pricing details',
+};
+
 export default function GuideLayout({ children }: { children: React.ReactNode }) {
-  const auth = useContext(AuthContext);
+  const auth    = useContext(AuthContext);
   const notifCtx = useContext(NotificationContext);
-  const router = useRouter();
+  const router   = useRouter();
   const pathname = usePathname();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isOnline, setIsOnline] = useState(false);
-  const [togglingOnline, setTogglingOnline] = useState(false);
+  const [sidebarOpen,     setSidebarOpen]     = useState(false);
+  const [isOnline,        setIsOnline]        = useState(false);
+  const [togglingOnline,  setTogglingOnline]  = useState(false);
 
   useEffect(() => {
     if (!auth?.isLoading && (!auth?.user || auth.user.role !== 'guide')) {
@@ -39,57 +65,39 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
   }, [auth, router]);
 
   useEffect(() => {
-    if (auth?.user?.role === 'guide') {
-      setIsOnline(Boolean(auth.user.available));
-    }
+    if (auth?.user?.role === 'guide') setIsOnline(Boolean(auth.user.available));
   }, [auth?.user]);
 
   const handleToggleOnline = useCallback(async () => {
     if (togglingOnline) return;
     setTogglingOnline(true);
-    const nextStatus = !isOnline;
-    setIsOnline(nextStatus);
-
+    const next = !isOnline;
+    setIsOnline(next);
     try {
-      await api.put('/guides/me/availability', { available: nextStatus });
-      notifCtx?.socket?.emit('guide:toggle-online', { online: nextStatus });
+      await api.put('/guides/me/availability', { available: next });
+      notifCtx?.socket?.emit('guide:toggle-online', { online: next });
     } catch {
-      setIsOnline(!nextStatus);
+      setIsOnline(!next);
     } finally {
       setTogglingOnline(false);
     }
   }, [isOnline, togglingOnline, notifCtx?.socket]);
 
-  const getPageTitle = () => {
-    const item = guideNavItems.find((nav) => nav.href === pathname || pathname.startsWith(`${nav.href}/`));
-    return item?.label ?? 'Dashboard';
-  };
-
-  const getPageSubtitle = () => {
-    switch (pathname) {
-      case '/guide/dashboard':
-        return 'Requests, earnings, and profile health';
-      case '/guide/bookings':
-        return 'Manage incoming and active trips';
-      case '/guide/availability':
-        return 'Control when travelers can book you';
-      case '/guide/places':
-        return 'Places you currently cover';
-      case '/guide/profile':
-        return 'Public profile and pricing details';
-      default:
-        return '';
-    }
-  };
+  const pageTitle = () =>
+    guideNavItems.find(
+      (n) => n.href === pathname || pathname.startsWith(`${n.href}/`)
+    )?.label ?? 'Dashboard';
 
   if (auth?.isLoading || !auth?.user || auth.user.role !== 'guide') {
     return <GuidePortalSkeleton />;
   }
 
   const onlineToggle = (
-    <div className="flex items-center gap-2 rounded-lg border border-border px-3 py-1.5">
-      {isOnline ? <Wifi className="h-4 w-4 text-primary" /> : <WifiOff className="h-4 w-4 text-muted-foreground" />}
-      <span className={isOnline ? 'hidden text-xs font-medium text-primary sm:inline' : 'hidden text-xs font-medium text-muted-foreground sm:inline'}>
+    <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/40 px-3 py-1.5 backdrop-blur-sm">
+      {isOnline
+        ? <Wifi    className="h-4 w-4 text-primary" />
+        : <WifiOff className="h-4 w-4 text-muted-foreground" />}
+      <span className={`hidden text-xs font-semibold sm:inline ${isOnline ? 'text-primary' : 'text-muted-foreground'}`}>
         {isOnline ? 'Online' : 'Offline'}
       </span>
       <Switch
@@ -101,25 +109,24 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
     </div>
   );
 
+  const sidebarUser = {
+    name:   auth.user.name,
+    email:  auth.user.email,
+    avatar: auth.user.avatar,
+    role:   'guide' as const,
+  };
+
   return (
     <AppShell>
       <div className="flex h-screen overflow-hidden bg-background">
         <div className="hidden lg:flex">
-          <AppSidebar
-            items={guideNavItems}
-            user={{
-              name: auth.user.name,
-              email: auth.user.email,
-              avatar: auth.user.avatar,
-              role: 'guide',
-            }}
-          />
+          <AppSidebar items={guideNavItems} user={sidebarUser} />
         </div>
 
         <div className="flex flex-1 flex-col overflow-hidden">
           <AppHeader
-            title={getPageTitle()}
-            subtitle={getPageSubtitle()}
+            title={pageTitle()}
+            subtitle={pageMeta[pathname] ?? ''}
             showBack={pathname !== '/guide/dashboard'}
             showSearch={false}
             showNotifications={true}
@@ -129,7 +136,6 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
             onMobileMenuClick={() => setSidebarOpen(true)}
             actions={onlineToggle}
           />
-
           <AppContent maxWidth="full">
             <ErrorBoundary>{children}</ErrorBoundary>
           </AppContent>
@@ -138,16 +144,12 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
 
       <AppSidebar
         items={guideNavItems}
-        user={{
-          name: auth.user.name,
-          email: auth.user.email,
-          avatar: auth.user.avatar,
-          role: 'guide',
-        }}
+        user={sidebarUser}
         isMobile={true}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
+      <BottomTabBar userRole="guide" />
     </AppShell>
   );
 }

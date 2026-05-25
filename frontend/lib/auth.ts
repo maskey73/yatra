@@ -45,12 +45,11 @@ export const authUtils = {
     }
   },
 
-  // Login with credentials (server sets httpOnly cookie)
+  // Login with credentials (server sets httpOnly cookie — no localStorage)
   async login(email: string, password: string): Promise<AuthResponse> {
     const response = await api.post<AuthResponse>('/auth/login', { email, password });
-    if (response.data?.token && typeof window !== 'undefined') {
-      window.localStorage.setItem('token', response.data.token);
-    }
+    // Token is delivered via httpOnly cookie by the server — do NOT store in localStorage
+    // as that would expose it to XSS. The cookie is sent automatically by the browser.
     return response.data;
   },
 

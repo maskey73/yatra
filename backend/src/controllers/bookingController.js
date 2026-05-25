@@ -1,7 +1,10 @@
 const Booking = require('../models/Booking');
 const User = require('../models/User');
+const Commission = require('../models/Commission');
+const PlatformSettings = require('../models/PlatformSettings');
 const mongoose = require('mongoose');
 const { createAndEmit } = require('../utils/notificationService');
+const { calculateCommission, resolveCommissionRate } = require('../utils/commissionUtils');
 
 const BOOKING_EXPIRY_MINUTES = 30;
 
@@ -144,7 +147,18 @@ exports.counterOffer = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Cannot negotiate on this booking' });
     }
 
-    if (!price || price <= 0) {
+    // SECURITY: Enforce booking expiry — expired bookings cannot be negotiated
+    if (booking.expiresAt && booking.expiresAt < new Date()) {
+      booking.status = 'expired';
+      booking.expiresAt = undefined;
+      await booking.save();
+      return res.status(400).json({ success: false, message: 'This booking has expired. Please create a new request.' });
+    }
+
+    // SECURITY: Number.isFinite rejects NaN, Infinity, -Infinity, and string coercions
+    // that would bypass a simple <= 0 check and corrupt the database.
+    const safePrice = Number(price);
+    if (!Number.isFinite(safePrice) || safePrice <= 0) {
       return res.status(400).json({ success: false, message: 'Please provide a valid counter price' });
     }
 
@@ -158,11 +172,11 @@ exports.counterOffer = async (req, res) => {
     }
 
     booking.status = 'negotiating';
-    booking.counterPrice = price;
+    booking.counterPrice = safePrice;
     booking.negotiationHistory.push({
-      price,
+      price: safePrice,
       by: 'guide',
-      message: message || `I'd like to counter with Rs. ${price.toLocaleString()}`,
+      message: message || `I'd like to counter with Rs. ${safePrice.toLocaleString()}`,
       at: new Date()
     });
     // Extend expiry on counter-offer
@@ -178,8 +192,8 @@ exports.counterOffer = async (req, res) => {
         booking.tourist._id.toString(),
         'booking_counter',
         'Counter Offer Received!',
-        `${req.user.name} has counter-offered Rs. ${price.toLocaleString()}`,
-        { bookingId: booking._id, counterPrice: price }
+        `${req.user.name} has counter-offered Rs. ${safePrice.toLocaleString()}`,
+        { bookingId: booking._id, counterPrice: safePrice }
       );
     } catch (notifErr) {
       console.error('Notification error (counter offer):', notifErr.message);
@@ -215,6 +229,14 @@ exports.reviseOffer = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Cannot negotiate on this booking' });
     }
 
+    // SECURITY: Enforce booking expiry
+    if (booking.expiresAt && booking.expiresAt < new Date()) {
+      booking.status = 'expired';
+      booking.expiresAt = undefined;
+      await booking.save();
+      return res.status(400).json({ success: false, message: 'This booking has expired. Please create a new request.' });
+    }
+
     // Cap negotiation history to prevent document bloat from offer spam
     const MAX_NEGOTIATION_ROUNDS = 20;
     if (booking.negotiationHistory.length >= MAX_NEGOTIATION_ROUNDS) {
@@ -224,11 +246,17 @@ exports.reviseOffer = async (req, res) => {
       });
     }
 
-    booking.offeredPrice = price;
+    // SECURITY: validate price type before writing to DB
+    const safeRevisePrice = Number(price);
+    if (!Number.isFinite(safeRevisePrice) || safeRevisePrice <= 0) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid offer price' });
+    }
+
+    booking.offeredPrice = safeRevisePrice;
     booking.negotiationHistory.push({
-      price,
+      price: safeRevisePrice,
       by: 'tourist',
-      message: message || `Revised offer: Rs. ${price.toLocaleString()}`,
+      message: message || `Revised offer: Rs. ${safeRevisePrice.toLocaleString()}`,
       at: new Date()
     });
     booking.expiresAt = new Date(Date.now() + BOOKING_EXPIRY_MINUTES * 60 * 1000);
@@ -244,8 +272,8 @@ exports.reviseOffer = async (req, res) => {
         booking.guide._id.toString(),
         'booking_revised',
         'Revised Offer!',
-        `${req.user.name} revised their offer to Rs. ${price.toLocaleString()}`,
-        { bookingId: booking._id, offeredPrice: price }
+        `${req.user.name} revised their offer to Rs. ${safeRevisePrice.toLocaleString()}`,
+        { bookingId: booking._id, offeredPrice: safeRevisePrice }
       );
     } catch (notifErr) {
       console.error('Notification error (revised offer):', notifErr.message);
@@ -281,6 +309,13 @@ exports.acceptPrice = async (req, res) => {
 
     if (!['pending', 'negotiating'].includes(booking.status)) {
       return res.status(400).json({ success: false, message: 'Cannot accept this booking' });
+    }
+
+    // SECURITY: Enforce booking expiry — cannot accept an expired booking
+    if (booking.expiresAt && booking.expiresAt < new Date()) {
+      booking.status = 'expired';
+      await booking.save();
+      return res.status(400).json({ success: false, message: 'This booking has expired. Please create a new request.' });
     }
 
     // Determine agreed price (last offered/counter price)
@@ -511,14 +546,32 @@ exports.cancelBooking = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
-    // Prevent cancelling completed bookings
-    if (booking.status === 'completed') {
-      return res.status(400).json({ success: false, message: 'Cannot cancel a completed booking' });
+    // M-6: Block all terminal statuses with a clear 400 (not a confusing 500 from state-machine rejection)
+    if (['completed', 'cancelled', 'declined', 'expired'].includes(booking.status)) {
+      return res.status(400).json({
+        success: false,
+        message: `Cannot cancel a booking with status '${booking.status}'`
+      });
+    }
+
+    // H-3: Block cancellation after the trip has already started
+    if (booking.status === 'confirmed' && new Date(booking.startDate) <= new Date()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Cannot cancel a booking after the trip has already started'
+      });
     }
 
     booking.status = 'cancelled';
     booking.cancellationReason = cancellationReason;
     booking.expiresAt = undefined;
+
+    // If the tourist already paid via eSewa, flag it for a manual refund.
+    // Cash bookings: no money was collected by the platform, nothing to refund.
+    if (booking.paymentStatus === 'paid' && booking.paymentMethod === 'esewa') {
+      booking.paymentStatus = 'refunded'; // marks refund as initiated — admin processes manually
+    }
+
     await booking.save();
 
     // Notify guide of cancellation
@@ -532,7 +585,9 @@ exports.cancelBooking = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Booking cancelled successfully',
+      message: booking.paymentStatus === 'refunded'
+        ? 'Booking cancelled. A refund will be processed to your eSewa account within 3–5 business days.'
+        : 'Booking cancelled successfully',
       data: booking
     });
   } catch (error) {
@@ -573,6 +628,27 @@ exports.completeBooking = async (req, res) => {
     await booking.save();
 
     await User.findByIdAndUpdate(req.user.id, { $inc: { totalTrips: 1 } });
+
+    // Auto-create commission record on completion
+    try {
+      const existingCommission = await Commission.findOne({ booking: booking._id });
+      if (!existingCommission) {
+        const settings = await PlatformSettings.getSettings();
+        const guide = await User.findById(booking.guide).select('commissionRate');
+        const rate = resolveCommissionRate(guide?.commissionRate, settings.defaultCommissionRate);
+        const { commissionAmount, guideEarning } = calculateCommission(booking.totalPrice, rate);
+        await Commission.create({
+          booking: booking._id,
+          guide: booking.guide,
+          bookingAmount: booking.totalPrice,
+          commissionRate: rate,
+          commissionAmount,
+          guideEarning
+        });
+      }
+    } catch (commErr) {
+      console.error('Commission creation error (non-fatal):', commErr.message);
+    }
 
     await createAndEmit(
       booking.tourist.toString(),
@@ -663,9 +739,10 @@ exports.getGuideStats = async (req, res) => {
     const pendingBookings = await Booking.countDocuments({ guide: req.user.id, status: { $in: ['pending', 'negotiating'] } });
     const completedBookings = await Booking.countDocuments({ guide: req.user.id, status: 'completed' });
 
-    const earningsResult = await Booking.aggregate([
-      { $match: { guide: guideObjectId, status: { $in: ['completed', 'confirmed'] } } },
-      { $group: { _id: null, totalEarnings: { $sum: '$totalPrice' } } }
+    // H-4: Sum guideEarning from Commission (net after platform fee), not totalPrice from Booking (gross)
+    const earningsResult = await Commission.aggregate([
+      { $match: { guide: guideObjectId } },
+      { $group: { _id: null, totalEarnings: { $sum: '$guideEarning' } } }
     ]);
 
     const totalEarnings = earningsResult.length > 0 ? earningsResult[0].totalEarnings : 0;
@@ -691,70 +768,6 @@ exports.getGuideStats = async (req, res) => {
   }
 };
 
-// @desc    Add review to booking
-// @route   POST /api/bookings/:id/review
-// @access  Private (Tourist)
-exports.addBookingReview = async (req, res) => {
-  try {
-    const { rating, comment } = req.body;
-
-    if (!rating || rating < 1 || rating > 5) {
-      return res.status(400).json({ success: false, message: 'Please provide valid rating (1-5)' });
-    }
-
-    const booking = await Booking.findById(req.params.id);
-
-    if (!booking) {
-      return res.status(404).json({ success: false, message: 'Booking not found' });
-    }
-
-    if (booking.tourist.toString() !== req.user.id) {
-      return res.status(403).json({ success: false, message: 'Not authorized' });
-    }
-
-    if (booking.status !== 'completed') {
-      return res.status(400).json({ success: false, message: 'Can only review completed bookings' });
-    }
-
-    // Prevent duplicate reviews
-    if (booking.review && booking.review.rating) {
-      return res.status(400).json({ success: false, message: 'Review already submitted for this booking' });
-    }
-
-    booking.review = { rating, comment, createdAt: Date.now() };
-    await booking.save();
-
-    // Update guide rating
-    const allBookings = await Booking.find({
-      guide: booking.guide,
-      'review.rating': { $exists: true, $ne: null }
-    });
-
-    const avgRating = allBookings.reduce((sum, b) => sum + (b.review?.rating || 0), 0) / allBookings.length;
-
-    await User.findByIdAndUpdate(booking.guide, {
-      rating: Math.round(avgRating * 10) / 10,
-      reviewCount: allBookings.length
-    });
-
-    await createAndEmit(
-      booking.guide.toString(),
-      'review_received',
-      'New Review Received',
-      `${req.user.name} left a ${rating}-star review`,
-      { bookingId: booking._id, rating }
-    );
-
-    res.status(200).json({
-      success: true,
-      message: 'Review added successfully',
-      data: booking
-    });
-  } catch (error) {
-    res.status(500).json({ success: false, message: 'Server error', error: error.message });
-  }
-};
-
 // @desc    Get booking stats (for admin)
 // @route   GET /api/bookings/stats
 // @access  Private (Admin)
@@ -768,7 +781,7 @@ exports.getBookingStats = async (req, res) => {
     const cancelled = await Booking.countDocuments({ status: 'cancelled' });
 
     const revenueResult = await Booking.aggregate([
-      { $match: { status: { $in: ['completed', 'confirmed'] } } },
+      { $match: { status: 'completed' } },
       { $group: { _id: null, revenue: { $sum: '$totalPrice' } } }
     ]);
 
@@ -809,21 +822,6 @@ exports.getAllBookings = async (req, res) => {
       page,
       pages: Math.ceil(total / limit),
       data: bookings
-    });
-  } catch (error) {
-    res.status(500).json({ success: false, message: 'Server error', error: error.message });
-  }
-};
-
-// @desc    Get online guides list
-// @route   GET /api/guides/online
-// @access  Public
-exports.getOnlineGuides = async (req, res) => {
-  try {
-    const onlineGuides = req.app.get('onlineGuides');
-    res.status(200).json({
-      success: true,
-      data: Array.from(onlineGuides || [])
     });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error', error: error.message });

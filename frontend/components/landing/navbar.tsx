@@ -39,7 +39,7 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 via-emerald-500 to-cyan-500 shadow-lg shadow-emerald-900/30">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[hsl(228_72%_18%)] via-[hsl(228_65%_28%)] to-[hsl(228_55%_40%)] shadow-lg shadow-[hsl(228_72%_8%)]/40">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
@@ -59,7 +59,7 @@ export function Navbar() {
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 400 }}
             className={cn(
-              "text-2xl font-bold tracking-tight transition-colors duration-500 premium-heading",
+              "text-2xl font-bold tracking-tight transition-colors duration-500 ",
               scrolled ? "text-foreground" : "text-white"
             )}
           >

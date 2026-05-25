@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { Mountain, MapPin } from "lucide-react"
+import { MapPin } from "lucide-react"
 
 const slides = [
   {

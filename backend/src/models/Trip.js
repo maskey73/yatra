@@ -7,6 +7,14 @@ const tripSchema = new mongoose.Schema({
     destination: { type: mongoose.Schema.Types.ObjectId, ref: 'Destination' },
     day: Number,
     order: Number
+  }],
+  snackStops: [{
+    name: { type: String, required: true, trim: true },
+    lat: { type: Number, required: true },
+    lng: { type: Number, required: true },
+    type: { type: String, enum: ['cafe', 'fast_food', 'restaurant'] },
+    overpassId: Number,
+    orderAlongRoute: { type: Number, default: 0 }
   }]
 }, { timestamps: true });
 

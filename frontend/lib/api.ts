@@ -1,4 +1,4 @@
-import axios, { AxiosHeaders } from 'axios';
+import axios from 'axios';
 
 type CachedValue = { data: unknown; timestamp: number };
 
@@ -16,16 +16,8 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  if (typeof window !== 'undefined') {
-    const token = window.localStorage.getItem('token');
-    if (token) {
-      const headers = AxiosHeaders.from(config.headers);
-      if (!headers.has('Authorization')) {
-        headers.set('Authorization', `Bearer ${token}`);
-      }
-      config.headers = headers;
-    }
-  }
+  // Auth is handled exclusively via httpOnly cookie (withCredentials: true above).
+  // Do NOT read from localStorage — that would expose the token to XSS.
   return config;
 });
 

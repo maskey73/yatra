@@ -11,7 +11,6 @@ const {
   completeBooking,
   respondToBooking,
   getGuideStats,
-  addBookingReview,
   getBookingStats,
   getAllBookings,
   counterOffer,
@@ -38,7 +37,7 @@ router.get('/', protect, authorize('admin'), getAllBookings);
 router.get('/:id', protect, getBooking);
 router.post('/', protect, authorize('tourist'), createBooking);
 router.put('/:id/cancel', protect, authorize('tourist'), cancelBooking);
-router.post('/:id/review', protect, authorize('tourist'), addBookingReview);
+// C-3: POST /:id/review removed — use POST /api/reviews instead (standalone Review model)
 router.put('/:id/accept', protect, authorize('guide'), acceptBooking);
 router.put('/:id/decline', protect, authorize('guide'), declineBooking);
 router.patch('/:id/respond', protect, authorize('guide'), respondToBooking);

@@ -199,6 +199,7 @@ export default function GuidePlacesPage() {
                     zoom={10}
                     height="300px"
                     enableClickToSelect={true}
+                    snackFinderEnabled={false}
                     onMapClick={(lat: number, lng: number) => setSelectedLocation([lat, lng])}
                   />
                 </div>
@@ -220,7 +221,11 @@ export default function GuidePlacesPage() {
 
       {/* Places List */}
       {loading ? (
-        <div>Loading places...</div>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[1,2,3,4].map(i => (
+            <div key={i} className="h-44 rounded-xl border bg-muted/20 animate-pulse" />
+          ))}
+        </div>
       ) : places.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">

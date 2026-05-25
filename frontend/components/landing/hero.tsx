@@ -172,7 +172,7 @@ export function Hero() {
           <Link href="/register" className="group">
             <Button
               size="lg"
-              className="relative overflow-hidden bg-primary px-10 py-7 text-base font-semibold text-primary-foreground shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+              className="relative overflow-hidden bg-white text-[hsl(228_72%_12%)] px-10 py-7 text-base font-bold shadow-2xl shadow-black/30 transition-all duration-200 hover:bg-white/95 hover:shadow-3xl hover:scale-[1.02] active:scale-[0.98]"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Start Your Journey
@@ -185,31 +185,28 @@ export function Hero() {
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-white/30 bg-white/5 px-10 py-7 text-base font-semibold text-white transition-all duration-200 hover:bg-white/15 hover:border-white/50 hover:scale-[1.02] active:scale-[0.98]"
+              className="border-2 border-white/25 bg-white/5 px-10 py-7 text-base font-semibold text-white transition-all duration-200 hover:bg-white/15 hover:border-white/40 hover:scale-[1.02] active:scale-[0.98]"
             >
-              <Play className="mr-2 h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+              <Play className="mr-2 h-4 w-4 opacity-70 transition-transform duration-200 group-hover:scale-110" />
               Explore Destinations
             </Button>
           </Link>
         </motion.div>
 
-        {/* Stats bar - no blur, simple animation */}
+        {/* Stats bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5, ease: "easeOut" }}
           className="mt-16 mx-auto max-w-lg will-change-[opacity,transform]"
         >
-          <div className="flex items-center justify-center gap-8 sm:gap-12 rounded-2xl border border-white/10 bg-white/5 px-8 py-5">
-            {stats.map((stat, i) => (
-              <div key={stat.label} className="flex items-center gap-3">
-                {i > 0 && <div className="h-8 w-px bg-white/20 -ml-4 sm:-ml-6 mr-1" />}
-                <div className="text-center">
-                  <p className="text-xl sm:text-2xl font-bold text-white">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-white/60 mt-0.5">{stat.label}</p>
-                </div>
+          <div className="flex items-center justify-center gap-0 rounded-2xl border border-white/10 bg-black/20 divide-x divide-white/10 overflow-hidden backdrop-blur-sm">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex-1 py-4 text-center">
+                <p className="text-xl sm:text-2xl font-bold text-white">
+                  {stat.value}
+                </p>
+                <p className="text-[11px] font-medium text-white/55 mt-0.5 uppercase tracking-wide">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -217,7 +214,7 @@ export function Hero() {
       </div>
 
       {/* Slide indicators */}
-      <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+      <div className="absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
         {heroSlides.map((_, i) => (
           <button
             key={i}
@@ -226,11 +223,11 @@ export function Hero() {
               setIsAutoPlaying(false)
               setTimeout(() => setIsAutoPlaying(true), 10000)
             }}
-            className="group relative h-2 overflow-hidden rounded-full transition-all duration-500"
-            style={{ width: i === current ? 32 : 8 }}
+            className="group relative h-[3px] overflow-hidden rounded-full transition-all duration-500"
+            style={{ width: i === current ? 36 : 10, opacity: i === current ? 1 : 0.4 }}
             aria-label={`Go to slide ${i + 1}`}
           >
-            <span className="absolute inset-0 rounded-full bg-white/30" />
+            <span className="absolute inset-0 rounded-full bg-white/40" />
             {i === current && (
               <motion.span
                 className="absolute inset-0 rounded-full bg-white"

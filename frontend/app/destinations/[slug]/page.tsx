@@ -230,7 +230,7 @@ export default function DestinationDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="premium-heading text-3xl sm:text-4xl font-bold text-white mb-2">
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
               {destination.name}
             </h1>
             <div className="flex items-center gap-4 text-white/90">
@@ -290,7 +290,7 @@ export default function DestinationDetailPage() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div>
-                <h2 className="premium-heading text-2xl font-bold mb-4">About {destination.name}</h2>
+                <h2 className="text-2xl font-bold mb-4">About {destination.name}</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   {destination.description}
                 </p>
@@ -395,7 +395,7 @@ export default function DestinationDetailPage() {
               {guides.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2">
                   {guides.slice(0, 4).map((guide) => (
-                    <Card key={guide._id} className="group premium-surface hover:shadow-md transition-shadow">
+                    <Card key={guide._id} className="group border border-border/60 hover:shadow-md transition-shadow">
                       <CardContent className="p-4">
                         <div className="flex items-start gap-4">
                           <div className="relative h-12 w-12 flex-shrink-0">
@@ -437,7 +437,7 @@ export default function DestinationDetailPage() {
                   ))}
                 </div>
               ) : (
-                <Card className="premium-empty border-dashed bg-muted/30">
+                <Card className="border-dashed border-border/60 bg-muted/20">
                   <CardContent className="py-12 text-center">
                     <Users className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
                     <h3 className="font-semibold text-lg mb-2">No Guides Available</h3>
@@ -463,7 +463,7 @@ export default function DestinationDetailPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <Card className="premium-surface">
+              <Card className="border border-border/60 shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg">Book This Adventure</CardTitle>
                 </CardHeader>
@@ -511,7 +511,7 @@ export default function DestinationDetailPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <Card className="premium-surface">
+              <Card className="border border-border/60 shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg">Need Help?</CardTitle>
                 </CardHeader>

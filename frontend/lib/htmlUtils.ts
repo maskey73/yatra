@@ -52,7 +52,7 @@ export function validateUrl(url: string): string {
 /**
  * Safely build HTML template literals
  */
-export function safeHtml(strings: TemplateStringsArray, ...values: any[]): string {
+export function safeHtml(strings: TemplateStringsArray, ...values: unknown[]): string {
   const escaped = values.map(value => {
     if (typeof value === 'string') {
       if (value.startsWith('http') || value.startsWith('data:')) {
@@ -71,6 +71,6 @@ export function safeHtml(strings: TemplateStringsArray, ...values: any[]): strin
 /**
  * Create a safe HTML template literal tag function
  */
-export function html(strings: TemplateStringsArray, ...values: any[]): string {
+export function html(strings: TemplateStringsArray, ...values: unknown[]): string {
   return safeHtml(strings, ...values);
 }

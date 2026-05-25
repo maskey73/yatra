@@ -79,27 +79,24 @@ export default function WishlistPage() {
 
   return (
     <div className="space-y-6 pb-6">
-      <div className="premium-hero p-6 md:p-8">
-        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <Badge className="mb-3 border-white/25 bg-white/15 text-white backdrop-blur">
-              <Sparkles className="mr-1 h-3.5 w-3.5" />
-              Your Travel Inspiration Board
-            </Badge>
-            <h1 className="premium-heading text-3xl font-bold md:text-4xl">Saved Places</h1>
-            <p className="mt-2 max-w-2xl text-sm text-white/85 md:text-base">
+            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Wishlist</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground">Saved Places</h1>
+            <p className="mt-0.5 text-sm text-muted-foreground">
               Keep your dream destinations organized and jump back into planning anytime.
             </p>
           </div>
-          <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-4 text-center">
-            <p className="text-3xl font-bold">{places.length}</p>
-            <p className="text-xs uppercase tracking-wide text-white/80">Saved Destinations</p>
+          <div className="flex flex-col items-center rounded-xl p-3.5 ring-1 bg-rose-50 ring-rose-200 dark:bg-rose-950/30 dark:ring-rose-800/50 min-w-[100px]">
+            <span className="text-2xl font-bold tabular-nums text-rose-600 dark:text-rose-400">{places.length}</span>
+            <span className="mt-0.5 text-xs font-medium text-muted-foreground">Saved</span>
           </div>
         </div>
       </div>
 
       {places.length === 0 ? (
-        <Card className="premium-empty">
+        <Card className="border border-dashed border-border/60 shadow-none">
           <CardContent className="py-16 text-center">
             <Heart className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
             <h3 className="font-semibold text-lg mb-2">No saved places yet</h3>

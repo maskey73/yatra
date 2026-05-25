@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 
@@ -55,19 +54,7 @@ const SoftButton = React.forwardRef<HTMLButtonElement, SoftButtonProps>(
       </button>
     );
 
-    if (animated) {
-      return (
-        <motion.div
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-        >
-          {button}
-        </motion.div>
-      );
-    }
-
-    return button;
+    return animated ? <span className="inline-flex transition-transform active:scale-[0.98]">{button}</span> : button;
   }
 );
 

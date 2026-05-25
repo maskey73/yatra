@@ -9,7 +9,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Star, MapPin, Languages, Calendar, Banknote, CheckCircle,
-  Award, Users, ArrowLeft, MessageCircle, Shield, Loader2, Send, ArrowRight, X
+  Award, Users, ArrowLeft, MessageCircle, Shield, Loader2, Send, ArrowRight, X,
+  Route, Clock
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -53,6 +54,18 @@ interface Review {
   createdAt: string;
 }
 
+interface BookingHistoryItem {
+  id: string;
+  route: string;
+  destinations: { name: string; category: string }[];
+  date: string;
+  startDate: string;
+  endDate: string;
+  durationDays: number;
+  rating: number | null;
+  customerFrom: string;
+}
+
 interface ActiveBooking {
   _id: string;
   status: string;
@@ -76,6 +89,10 @@ export default function GuideProfilePage() {
   const auth = useContext(AuthContext);
   const [guide, setGuide] = useState<Guide | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [bookingHistory, setBookingHistory] = useState<BookingHistoryItem[]>([]);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyTotal, setHistoryTotal] = useState(0);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
   const [bookingStep, setBookingStep] = useState<'details' | 'price' | 'waiting'>(
@@ -98,8 +115,27 @@ export default function GuideProfilePage() {
   useEffect(() => {
     if (params.id) {
       fetchGuideDetails();
+      fetchBookingHistory(1);
     }
   }, [params.id]);
+
+  const fetchBookingHistory = async (page: number) => {
+    try {
+      setHistoryLoading(true);
+      const res = await api.get(`/guides/${params.id}/booking-history?page=${page}&limit=5`);
+      if (page === 1) {
+        setBookingHistory(res.data.data || []);
+      } else {
+        setBookingHistory(prev => [...prev, ...(res.data.data || [])]);
+      }
+      setHistoryTotal(res.data.total || 0);
+      setHistoryPage(page);
+    } catch {
+      // Non-critical — fail silently
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
 
   // Initialize offered price when guide loads or dates change
   useEffect(() => {
@@ -274,7 +310,7 @@ export default function GuideProfilePage() {
       {/* Back Button */}
       <div className="container mx-auto px-4 py-4">
         <Link href="/user/guides">
-          <Button variant="outline" size="sm" className="premium-panel">
+          <Button variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Guides
           </Button>
@@ -282,7 +318,7 @@ export default function GuideProfilePage() {
       </div>
 
       {/* Profile Header */}
-      <div className="premium-hero mx-4 md:mx-6 lg:mx-8 rounded-3xl">
+      <div className="mx-4 md:mx-6 lg:mx-8 rounded-3xl overflow-hidden bg-gradient-to-br from-[hsl(228_72%_10%)] via-[hsl(228_65%_16%)] to-[hsl(228_58%_22%)] shadow-xl border border-[hsl(228_55%_25%)/40]">
         <div className="container mx-auto px-4 py-12">
           <div className="flex flex-col md:flex-row gap-8 items-start">
             {/* Profile Image */}
@@ -295,11 +331,11 @@ export default function GuideProfilePage() {
                   className="object-cover"
                 />
                 {guide.available && (
-                  <div className="absolute bottom-4 right-4 h-6 w-6 bg-success rounded-full border-4 border-white"></div>
+                  <div className="absolute bottom-4 right-4 h-6 w-6 bg-emerald-500 rounded-full border-4 border-white"></div>
                 )}
               </div>
               {guide.verified && (
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-info text-info-foreground px-3 py-1 rounded-full text-sm">
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-emerald-500 text-white px-3 py-1 rounded-full text-sm shadow-md">
                   <CheckCircle className="h-4 w-4" />
                   <span>Verified</span>
                 </div>
@@ -310,7 +346,7 @@ export default function GuideProfilePage() {
             <div className="flex-1">
               <div className="flex items-start justify-between">
                 <div>
-                  <h1 className="premium-heading text-4xl font-bold mb-2 text-white">{guide.name}</h1>
+                  <h1 className="text-4xl font-bold mb-2 text-white drop-shadow-sm">{guide.name}</h1>
                   {guide.location && (
                     <div className="flex items-center gap-2 text-white/80 mb-4">
                       <MapPin className="h-5 w-5" />
@@ -397,7 +433,7 @@ export default function GuideProfilePage() {
             </div>
 
             {/* Booking Card */}
-              <Card className="w-full md:w-80 premium-surface shadow-xl border-0 bg-gradient-to-br from-card to-card/95">
+              <Card className="w-full md:w-80 border border-border/60 shadow-xl">
               <CardContent className="p-6">
                 <div className="text-center mb-6">
                   <p className="text-sm text-muted-foreground mb-2">Guide&apos;s Daily Rate</p>
@@ -866,7 +902,7 @@ export default function GuideProfilePage() {
               </div>
 
               {reviews.length === 0 ? (
-                <Card className="premium-empty border-dashed bg-muted/30">
+                <Card className="border-dashed border-border/60 bg-muted/20">
                   <CardContent className="py-12 text-center">
                     <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Star className="h-8 w-8 text-primary/60" />
@@ -923,7 +959,7 @@ export default function GuideProfilePage() {
 
                   <div className="space-y-4">
                     {reviews.map((review) => (
-                      <Card key={review._id} className="premium-surface border-0 shadow-sm bg-card/50">
+                      <Card key={review._id} className="border border-border/50 shadow-sm">
                         <CardContent className="p-5">
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex items-center gap-3">
@@ -956,11 +992,78 @@ export default function GuideProfilePage() {
                 </>
               )}
             </div>
+
+            {/* Recent Trips — Feature 2 */}
+            {bookingHistory.length > 0 && (
+              <div className="mt-8">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                  <div className="p-2 bg-primary/10 rounded-lg">
+                    <Route className="h-5 w-5 text-primary" />
+                  </div>
+                  Recent Trips
+                </h2>
+                <div className="space-y-3">
+                  {bookingHistory.map((trip) => (
+                    <Card key={trip.id} className="border border-border/50 shadow-sm">
+                      <CardContent className="p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0 flex-1">
+                            <p className="font-semibold text-sm truncate">{trip.route}</p>
+                            <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                              <Badge variant="outline" className="text-xs gap-1">
+                                <Clock className="h-3 w-3" />
+                                {trip.durationDays} day{trip.durationDays !== 1 ? 's' : ''}
+                              </Badge>
+                              <span className="text-xs text-muted-foreground">
+                                {new Date(trip.date).toLocaleDateString('en-US', {
+                                  year: 'numeric',
+                                  month: 'short',
+                                })}
+                              </span>
+                              <span className="text-xs text-muted-foreground">
+                                Customer from {trip.customerFrom}
+                              </span>
+                            </div>
+                          </div>
+                          {trip.rating && (
+                            <div className="flex items-center gap-1 bg-secondary/10 px-2 py-1 rounded-lg flex-shrink-0">
+                              <Star className="h-3.5 w-3.5 fill-secondary text-secondary" />
+                              <span className="font-semibold text-sm">{trip.rating}</span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {trip.destinations.map((d, i) => (
+                            <Badge key={i} variant="secondary" className="text-xs">
+                              {d.name}
+                            </Badge>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+                {bookingHistory.length < historyTotal && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full mt-3"
+                    disabled={historyLoading}
+                    onClick={() => fetchBookingHistory(historyPage + 1)}
+                  >
+                    {historyLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : null}
+                    View More Trips
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <Card className="premium-surface border-0 shadow-lg bg-gradient-to-br from-card to-card/95">
+            <Card className="border border-border/60 shadow-lg">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <div className="p-2 bg-primary/10 rounded-lg">
@@ -1004,7 +1107,7 @@ export default function GuideProfilePage() {
               </CardContent>
             </Card>
 
-            <Card className="premium-surface border-0 shadow-lg bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-900/20 dark:to-green-800/10">
+            <Card className="border border-emerald-200/60 dark:border-emerald-800/40 shadow-lg bg-emerald-50/40 dark:bg-emerald-950/20">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <div className="p-2 bg-green-500/20 rounded-lg">

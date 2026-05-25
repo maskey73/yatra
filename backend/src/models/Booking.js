@@ -91,7 +91,7 @@ const bookingSchema = new mongoose.Schema({
   respondedAt: Date,
   completedAt: Date,
   cancellationReason: String,
-  // Review from tourist
+  // Review from tourist (C-3: kept for backward compat read, but writes go to Review collection)
   review: {
     rating: {
       type: Number,
@@ -100,6 +100,11 @@ const bookingSchema = new mongoose.Schema({
     },
     comment: String,
     createdAt: Date
+  },
+  // L-2: Flag to prevent duplicate pre-trip reminder notifications from the cron job
+  reminderSent: {
+    type: Boolean,
+    default: false
   }
 }, {
   timestamps: true
@@ -113,6 +118,45 @@ bookingSchema.index({ expiresAt: 1, status: 1 });
 bookingSchema.index({ paymentPidx: 1 });
 
 const Booking = mongoose.model('Booking', bookingSchema);
+
+// ─── Status State Machine ────────────────────────────────────────────────────
+// Defines the only valid status transitions. Terminal states are immutable.
+const VALID_TRANSITIONS = {
+  pending:     new Set(['negotiating', 'confirmed', 'declined', 'cancelled', 'expired']),
+  negotiating: new Set(['confirmed', 'declined', 'cancelled', 'expired']),
+  confirmed:   new Set(['completed', 'cancelled']),
+  // Terminal states — no further transitions allowed
+  completed:   new Set(),
+  cancelled:   new Set(),
+  declined:    new Set(),
+  expired:     new Set(),
+};
+
+// Snapshot the persisted status before Mongoose hydrates _doc.
+// pre('init') receives the raw DB object, so this is the only reliable
+// place to read the old value — by the time pre('save') runs, _doc
+// already reflects whatever the caller wrote.
+bookingSchema.pre('init', function(data) {
+  this._prevStatus = data.status;
+});
+
+bookingSchema.pre('save', function(next) {
+  // Only validate transitions for existing documents whose status changed.
+  if (!this.isNew && this.isModified('status')) {
+    const prev = this._prevStatus;
+    // _prevStatus is set by pre('init'); if somehow absent, allow the save.
+    if (prev && prev !== this.status) {
+      const allowed = VALID_TRANSITIONS[prev];
+      if (!allowed) {
+        return next(new Error(`Unknown source status: ${prev}`));
+      }
+      if (!allowed.has(this.status)) {
+        return next(new Error(`Invalid status transition: ${prev} → ${this.status}`));
+      }
+    }
+  }
+  next();
+});
 
 // Auto-expire stale bookings (called before key queries, avoids pre-find recursion)
 Booking.expireStaleBookings = async function() {

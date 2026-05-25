@@ -8,49 +8,43 @@ const features = [
     icon: CheckCircle,
     title: "Verified Local Guides",
     description: "All guides are TAAN-verified with background checks, ensuring safe and authentic experiences.",
-    iconBg: "bg-emerald-500/10",
-    iconColor: "text-emerald-500",
-    accentColor: "from-emerald-500/60",
+    gradient: "from-[hsl(228_72%_25%)] to-[hsl(228_60%_48%)]",
+    glow: "shadow-[hsl(228_62%_35%)]/25",
   },
   {
     icon: MapPin,
     title: "Personal Travel Map",
     description: "Create pins, mark visited places, and build your own interactive travel map of Nepal.",
-    iconBg: "bg-blue-500/10",
-    iconColor: "text-blue-500",
-    accentColor: "from-blue-500/60",
+    gradient: "from-blue-500 to-cyan-500",
+    glow: "shadow-blue-500/20",
   },
   {
     icon: Compass,
     title: "Curated Recommendations",
     description: "Get personalized destination suggestions based on your interests, budget, and fitness level.",
-    iconBg: "bg-amber-500/10",
-    iconColor: "text-amber-500",
-    accentColor: "from-amber-500/60",
+    gradient: "from-amber-500 to-orange-500",
+    glow: "shadow-amber-500/20",
   },
   {
     icon: PhoneCall,
     title: "24/7 Travel Support",
     description: "Round-the-clock assistance from our team, from booking queries to on-trail emergencies.",
-    iconBg: "bg-rose-500/10",
-    iconColor: "text-rose-500",
-    accentColor: "from-rose-500/60",
+    gradient: "from-rose-500 to-pink-500",
+    glow: "shadow-rose-500/20",
   },
   {
     icon: Shield,
     title: "Secure Booking",
     description: "Book with confidence through our secure payment system with free cancellation options.",
-    iconBg: "bg-emerald-500/10",
-    iconColor: "text-emerald-500",
-    accentColor: "from-emerald-500/60",
+    gradient: "from-teal-600 to-cyan-500",
+    glow: "shadow-teal-500/20",
   },
   {
     icon: Users,
     title: "Cultural Immersion",
     description: "Go beyond sightseeing with authentic local experiences, homestays, and cultural exchanges.",
-    iconBg: "bg-violet-500/10",
-    iconColor: "text-violet-500",
-    accentColor: "from-violet-500/60",
+    gradient: "from-violet-500 to-purple-600",
+    glow: "shadow-violet-500/20",
   },
 ]
 
@@ -73,8 +67,8 @@ const cardVariants = {
 export function Features() {
   return (
     <section className="relative bg-background py-24 lg:py-32 overflow-hidden">
-      {/* Subtle background accents */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(220,38,38,0.03),transparent_50%),radial-gradient(circle_at_70%_80%,rgba(220,38,38,0.03),transparent_50%)]" />
+      {/* Subtle background accent — navy tones */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsl(228_62%_25%_/_0.05),transparent_50%),radial-gradient(circle_at_70%_80%,hsl(228_62%_25%_/_0.05),transparent_50%)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
         <motion.div
@@ -106,20 +100,20 @@ export function Features() {
             <motion.div
               key={feature.title}
               variants={cardVariants}
-              className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card p-8 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+              className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
             >
-              {/* Static top accent bar */}
-              <div className={`absolute top-0 left-0 h-1 w-0 group-hover:w-full transition-all duration-300 bg-gradient-to-r ${feature.accentColor} to-transparent rounded-t-2xl`} />
+              {/* Hover top accent line */}
+              <div className={`absolute top-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-500 bg-gradient-to-r ${feature.gradient} to-transparent`} />
 
-              {/* Icon - CSS hover only, no spring */}
+              {/* Gradient icon badge */}
               <div
-                className={`flex h-14 w-14 items-center justify-center rounded-xl ${feature.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
+                className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.gradient} shadow-lg ${feature.glow} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
               >
-                <feature.icon className={`h-7 w-7 ${feature.iconColor}`} />
+                <feature.icon className="h-6 w-6 text-white" strokeWidth={1.75} />
               </div>
 
-              <h3 className="mt-6 text-lg font-semibold text-foreground">{feature.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+              <h3 className="mt-5 text-base font-semibold text-foreground">{feature.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
             </motion.div>
           ))}
         </motion.div>

@@ -18,6 +18,10 @@ const analyticsRoutes = require('./routes/analyticsRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const tripRoutes = require('./routes/tripRoutes');
+const aiRoutes = require('./routes/aiRoutes');
+const liveTripRoutes = require('./routes/liveTripRoutes');
+const commissionRoutes = require('./routes/commissionRoutes');
+const payoutRoutes = require('./routes/payoutRoutes');
 const notificationService = require('./utils/notificationService');
 
 // Validate critical environment variables at startup
@@ -26,12 +30,21 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
+// SECURITY: Warn loudly if NODE_ENV is not explicitly set in prod-like environments.
+// Auth rate limits are 5x looser in dev mode — a misconfigured prod deploy would be dangerously permissive.
+if (!process.env.NODE_ENV) {
+  console.warn(
+    '[SECURITY WARNING] NODE_ENV is not set. Defaulting to "development" — ' +
+    'auth rate limits are in LENIENT mode. Set NODE_ENV=production in your deployment.'
+  );
+}
+
 const app = express();
 
 // Security middleware
 app.use(helmet());
 
-// CORS configuration - support comma-separated list of origins + dev mode
+// CORS configuration
 const isDev = process.env.NODE_ENV === 'development';
 const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
   .split(',')
@@ -52,7 +65,8 @@ const isLocalDevRequest = (req) => {
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (e.g. mobile apps, curl, Postman)
+    // No-origin requests (curl, Postman, server-to-server) are allowed in dev only.
+    // In production, state-changing methods without an Origin are blocked below.
     if (!origin) return callback(null, true);
     // In dev mode, allow any localhost origin
     if (isDev && (origin.includes('localhost') || origin.includes('127.0.0.1'))) {
@@ -65,7 +79,19 @@ app.use(cors({
   credentials: true
 }));
 
-// Rate limiting
+// SECURITY: Reject state-changing requests without an Origin header in production.
+// This prevents CSRF via no-origin bypass even when cookies are sent.
+if (!isDev && process.env.NODE_ENV !== 'test') {
+  const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+  app.use((req, res, next) => {
+    if (UNSAFE_METHODS.has(req.method) && !req.headers.origin && !req.headers.referer) {
+      return res.status(403).json({ success: false, message: 'Forbidden: missing Origin header' });
+    }
+    next();
+  });
+}
+
+// Rate limiting — global
 const limiter = rateLimit({
   windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000, // 15 minutes
   max: Number(process.env.RATE_LIMIT_MAX) || 100
@@ -135,6 +161,10 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/trips', tripRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/live-trips', liveTripRoutes);
+app.use('/api/commissions', commissionRoutes);
+app.use('/api/payouts', payoutRoutes);
 
 // Initialize notification service with app reference
 notificationService.setApp(app);

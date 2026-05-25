@@ -5,7 +5,7 @@ import { jwtDecode } from 'jwt-decode';
 interface ExtendedJwtPayload {
   exp: number;
   role: 'admin' | 'guide' | 'tourist';
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export function proxy(request: NextRequest) {
@@ -26,8 +26,8 @@ export function proxy(request: NextRequest) {
     '/unauthorized',
   ];
 
-  // Check if the path is public
-  const isPublicRoute = publicRoutes.some(route => 
+  // Check if the path is public (reserved for future use)
+  publicRoutes.some(route => 
     pathname === route || pathname.startsWith(route + '/')
   );
 
@@ -99,7 +99,7 @@ export function proxy(request: NextRequest) {
         }
       }
 
-    } catch (error) {
+    } catch (_error) {
       // Invalid token, redirect to login
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('redirect', pathname);

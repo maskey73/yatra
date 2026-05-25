@@ -88,5 +88,7 @@ const destinationSchema = new mongoose.Schema({
 destinationSchema.index({ location: '2dsphere' });
 destinationSchema.index({ category: 1 });
 destinationSchema.index({ rating: -1 });
+// M-3: Text index enables $text search instead of $regex full-collection scans
+destinationSchema.index({ name: 'text', description: 'text', shortDescription: 'text' });
 
 module.exports = mongoose.model('Destination', destinationSchema);

@@ -13,7 +13,7 @@ export function AppShell({ children, variant = 'discovery', className }: AppShel
   return (
     <div
       className={cn(
-        'min-h-screen bg-background text-foreground',
+        'yatra-app-frame min-h-screen bg-background text-foreground',
         variant === 'transaction' ? 'yatra-transaction-mode' : 'yatra-discovery-mode',
         className
       )}

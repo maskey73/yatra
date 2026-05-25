@@ -23,7 +23,7 @@ const steps = [
     icon: CheckCircle,
     title: "Book Your Guide",
     description: "Browse verified guides, compare profiles, and book your perfect match.",
-    color: "from-emerald-500 to-teal-500",
+    color: "from-[hsl(228_62%_30%)] to-[hsl(228_55%_50%)]",
   },
 ]
 

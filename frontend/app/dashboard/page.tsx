@@ -11,6 +11,13 @@ import api from "@/lib/api"
 import { useState, useContext, useEffect } from "react"
 import { AuthContext } from "@/context/AuthContext"
 
+const getGreeting = () => {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+};
+
 export default function DashboardPage() {
   const router = useRouter()
   const [wishlist, setWishlist] = useState<string[]>([])
@@ -22,10 +29,13 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const auth = useContext(AuthContext)
 
-  // Redirect admins to admin dashboard
+  // Redirect users to their role-specific dashboard
   useEffect(() => {
-    if (!auth?.isLoading && auth?.user?.role === 'admin') {
-      router.replace('/admin/dashboard')
+    if (auth?.isLoading) return;
+    if (auth?.user?.role === 'admin') {
+      router.replace('/admin/dashboard');
+    } else if (auth?.user?.role === 'guide') {
+      router.replace('/guide/dashboard');
     }
   }, [auth?.isLoading, auth?.user, router])
 
@@ -72,7 +82,7 @@ export default function DashboardPage() {
       {/* Welcome */}
       <div>
         <h1 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
-          Welcome back, {auth?.user?.name || 'User'}!
+          {getGreeting()}, {auth?.user?.name?.split(' ')[0] || 'Traveler'}!
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {auth?.user?.role === 'admin' ? "Manage the Yatra platform" : 

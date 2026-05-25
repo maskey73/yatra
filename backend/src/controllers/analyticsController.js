@@ -84,7 +84,7 @@ exports.getAnalytics = async (req, res) => {
         {
           $match: {
             createdAt: { $gte: analyticsWindowStart },
-            status: { $in: ['completed', 'confirmed'] }
+            status: 'completed'
           }
         },
         {
@@ -167,7 +167,7 @@ exports.getAnalytics = async (req, res) => {
         suspended: false
       }),
       Booking.aggregate([
-        { $match: { status: { $in: ['completed', 'confirmed'] } } },
+        { $match: { status: 'completed' } },
         {
           $group: {
             _id: null,

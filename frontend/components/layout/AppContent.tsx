@@ -2,6 +2,7 @@
 
 import { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { PageTransition } from '@/components/ui/page-transition';
 
 interface AppContentProps {
   children: ReactNode;
@@ -26,17 +27,19 @@ export function AppContent({
   };
 
   return (
-    <main className="flex-1 overflow-y-auto">
-      <div
-        className={cn(
-          'yatra-container mx-auto',
-          maxWidthClasses[maxWidth],
-          padding ? 'p-4 lg:p-6' : '',
-          className
-        )}
-      >
-        {children}
-      </div>
+    <main className="flex-1 overflow-y-auto bg-transparent">
+      <PageTransition>
+        <div
+          className={cn(
+            'yatra-container mx-auto',
+            maxWidthClasses[maxWidth],
+            padding ? 'p-4 pb-24 lg:p-6 lg:pb-8' : '',
+            className
+          )}
+        >
+          {children}
+        </div>
+      </PageTransition>
     </main>
   );
 }

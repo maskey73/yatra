@@ -3,6 +3,12 @@
  * with simple in-memory caching to avoid rate limits
  */
 
+import {
+  deduplicateNearbyStops,
+  filterAmenitiesAlongRoute,
+  type RouteSnackStop,
+} from './snackRouteUtils';
+
 interface Amenity {
   id: number;
   name: string;
@@ -17,12 +23,21 @@ interface CacheEntry {
   timestamp: number;
 }
 
+interface OverpassElement {
+  id: number;
+  type: 'node' | 'way' | 'relation';
+  lat?: number;
+  lon?: number;
+  center?: { lat: number; lon: number };
+  tags: Record<string, string>;
+}
+
 // Simple in-memory cache
 const cache = new Map<string, CacheEntry>();
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 // In-flight request deduplication — prevents duplicate API calls for same location
-const inFlight = new Map<string, Promise<Amenity[]>>();
+const inFlight = new Map<string, Promise<Amenity[] | RouteSnackStop[]>>();
 
 /**
  * Generate cache key based on location and radius
@@ -32,6 +47,42 @@ function generateCacheKey(lat: number, lon: number, radius: number): string {
   const roundedLat = Math.round(lat * 1000) / 1000;
   const roundedLon = Math.round(lon * 1000) / 1000;
   return `${roundedLat},${roundedLon},${radius}`;
+}
+
+function generateRouteCacheKey(routePoints: [number, number][], radius: number): string {
+  const sampled = sampleRoutePoints(routePoints, 8)
+    .map(([lat, lon]) => `${Math.round(lat * 1000) / 1000},${Math.round(lon * 1000) / 1000}`)
+    .join('|');
+  return `route-snacks:${radius}:${sampled}`;
+}
+
+function sampleRoutePoints(routePoints: [number, number][], maxPoints: number): [number, number][] {
+  if (routePoints.length <= maxPoints) return routePoints;
+
+  return Array.from({ length: maxPoints }, (_, index) => {
+    const routeIndex = Math.round((index * (routePoints.length - 1)) / (maxPoints - 1));
+    return routePoints[routeIndex];
+  });
+}
+
+function mapOverpassElementsToAmenities(elements: OverpassElement[]): Amenity[] {
+  return elements
+    .filter((element) => element.tags && element.tags.name)
+    .map((element) => {
+      const isWay = element.type === 'way';
+      const eLat = isWay ? element.center?.lat : element.lat;
+      const eLon = isWay ? element.center?.lon : element.lon;
+      if (!eLat || !eLon) return null;
+      return {
+        id: element.id,
+        name: element.tags.name,
+        lat: eLat,
+        lon: eLon,
+        type: element.tags.amenity as 'cafe' | 'fast_food' | 'restaurant',
+        tags: element.tags,
+      };
+    })
+    .filter(Boolean) as Amenity[];
 }
 
 /**
@@ -66,7 +117,7 @@ export async function fetchNearbyAmenities(
   // Deduplicate concurrent requests for the same location
   const existing = inFlight.get(cacheKey);
   if (existing) {
-    return existing;
+    return existing as Promise<Amenity[]>;
   }
 
   // Overpass API query for cafes, fast food, and restaurants
@@ -97,26 +148,81 @@ export async function fetchNearbyAmenities(
 
       const data = await response.json();
 
-      const amenities: Amenity[] = data.elements
-        .filter((element: any) => element.tags && element.tags.name)
-        .map((element: any) => {
-          const isWay = element.type === 'way';
-          const eLat = isWay ? element.center?.lat : element.lat;
-          const eLon = isWay ? element.center?.lon : element.lon;
-          if (!eLat || !eLon) return null;
-          return {
-            id: element.id,
-            name: element.tags.name,
-            lat: eLat,
-            lon: eLon,
-            type: element.tags.amenity as 'cafe' | 'fast_food' | 'restaurant',
-            tags: element.tags,
-          };
-        })
-        .filter(Boolean) as Amenity[];
+      const amenities = mapOverpassElementsToAmenities(data.elements as OverpassElement[]);
 
       cache.set(cacheKey, { data: amenities, timestamp: Date.now() });
       return amenities;
+    } finally {
+      inFlight.delete(cacheKey);
+    }
+  })();
+
+  inFlight.set(cacheKey, request);
+  return request;
+}
+
+export async function fetchSnacksAlongRoute(
+  routePoints: [number, number][],
+  radiusPerPoint: number = 500
+): Promise<RouteSnackStop[]> {
+  if (routePoints.length === 0) return [];
+
+  const cacheKey = generateRouteCacheKey(routePoints, radiusPerPoint);
+
+  const cached = cache.get(cacheKey);
+  if (cached && isCacheValid(cached)) {
+    return cached.data as unknown as RouteSnackStop[];
+  }
+
+  const existing = inFlight.get(cacheKey);
+  if (existing) {
+    return existing as Promise<RouteSnackStop[]>;
+  }
+
+  const samplePoints = sampleRoutePoints(routePoints, 8);
+  const queryParts = samplePoints.flatMap(([lat, lon]) => [
+    `node["amenity"="cafe"](around:${radiusPerPoint},${lat},${lon});`,
+    `node["amenity"="fast_food"](around:${radiusPerPoint},${lat},${lon});`,
+    `node["amenity"="restaurant"](around:${radiusPerPoint},${lat},${lon});`,
+    `way["amenity"="cafe"](around:${radiusPerPoint},${lat},${lon});`,
+    `way["amenity"="fast_food"](around:${radiusPerPoint},${lat},${lon});`,
+    `way["amenity"="restaurant"](around:${radiusPerPoint},${lat},${lon});`,
+  ]);
+
+  const query = `
+    [out:json][timeout:25];
+    (
+      ${queryParts.join('\n      ')}
+    );
+    out center;
+  `;
+
+  const request = (async () => {
+    try {
+      const response = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `data=${encodeURIComponent(query)}`,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Overpass API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const byId = new Map<string, Amenity>();
+
+      for (const amenity of mapOverpassElementsToAmenities(data.elements as OverpassElement[])) {
+        byId.set(`${amenity.type}:${amenity.id}`, amenity);
+      }
+
+      const routeStops = deduplicateNearbyStops(
+        filterAmenitiesAlongRoute(Array.from(byId.values()), routePoints, radiusPerPoint / 1000),
+        0.15
+      ).slice(0, 12);
+
+      cache.set(cacheKey, { data: routeStops as unknown as Amenity[], timestamp: Date.now() });
+      return routeStops;
     } finally {
       inFlight.delete(cacheKey);
     }
@@ -144,4 +250,4 @@ export function getCacheStats(): { size: number; keys: string[] } {
   };
 }
 
-export type { Amenity };
+export type { Amenity, RouteSnackStop };

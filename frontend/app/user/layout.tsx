@@ -7,14 +7,16 @@ import { AppShell } from '@/components/layout/AppShell';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { AppContent } from '@/components/layout/AppContent';
+import { BottomTabBar } from '@/components/layout/BottomTabBar';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { UserPortalSkeleton } from '@/components/ui/skeleton-cards';
-import { Calendar, Heart, LayoutDashboard, MapPin, Route, User } from 'lucide-react';
+import { Calendar, Heart, LayoutDashboard, LocateFixed, MapPin, Route, User } from 'lucide-react';
 
 const userNavItems = [
   { href: '/user/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/user/explore', label: 'Explore', icon: MapPin },
   { href: '/user/trips', label: 'Trips', icon: Route },
+  { href: '/user/active-trip', label: 'Active Trip', icon: LocateFixed },
   { href: '/user/bookings', label: 'Bookings', icon: Calendar },
   { href: '/user/wishlist', label: 'Saved', icon: Heart },
   { href: '/user/profile', label: 'Profile', icon: User },
@@ -62,6 +64,8 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
         return 'Build and organize your plans';
       case '/user/bookings':
         return 'Track requests and confirmations';
+      case '/user/active-trip':
+        return 'Share live location and trigger SOS';
       case '/user/wishlist':
         return 'Saved places for later';
       case '/user/profile':
@@ -112,6 +116,7 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
         </div>
       </div>
 
+      {/* Mobile Sidebar Drawer */}
       <AppSidebar
         items={userNavItems}
         user={{
@@ -124,6 +129,9 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
+
+      {/* Mobile Bottom Tab Bar */}
+      <BottomTabBar userRole="tourist" />
     </AppShell>
   );
 }

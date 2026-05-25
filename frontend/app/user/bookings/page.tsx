@@ -4,7 +4,7 @@ import { useEffect, useState, memo } from 'react';
 import api from '@/lib/api';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, MapPin, Users, Star, CreditCard, Loader2, Banknote, Sparkles } from 'lucide-react';
+import { Calendar, MapPin, Users, Star, CreditCard, Loader2, Banknote, LocateFixed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -58,6 +58,11 @@ interface Booking {
     at: string;
   }>;
   createdAt: string;
+  review?: {
+    rating: number;
+    comment?: string;
+    createdAt: string;
+  };
 }
 
 interface BookingCardProps {
@@ -71,31 +76,53 @@ interface BookingCardProps {
   onOpenReviewDialog: () => void;
 }
 
-export const getPaymentBadge = (booking: Booking | any) => {
+type BookingStatusBadgeConfig = {
+  variant: 'default' | 'secondary' | 'destructive' | 'outline';
+  label: string;
+  className?: string;
+};
+
+type ApiErrorLike = {
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
+};
+
+function getApiErrorMessage(error: unknown, fallback: string) {
+  if (typeof error === 'object' && error !== null) {
+    return (error as ApiErrorLike).response?.data?.message || fallback;
+  }
+
+  return fallback;
+}
+
+export const getPaymentBadge = (booking: Booking) => {
   if (booking.paymentStatus === 'paid') {
-    return <Badge className="bg-success/10 text-success border-success/20">✓ Paid</Badge>;
+    return <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50">✓ Paid</Badge>;
   }
   if (booking.paymentStatus === 'refunded') {
-    return <Badge className="bg-warning/10 text-warning border-warning/20">Refunded</Badge>;
+    return <Badge className="bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50">Refunded</Badge>;
   }
   if (booking.status === 'confirmed' && booking.paymentMethod === 'cash') {
-    return <Badge className="bg-info/10 text-info border-info/20">Cash - Awaiting Confirmation</Badge>;
+    return <Badge className="bg-sky-100 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50">Cash – Awaiting Confirmation</Badge>;
   }
   if (booking.status === 'confirmed') {
-    return <Badge className="bg-secondary/10 text-secondary border-secondary/20">Payment Pending</Badge>;
+    return <Badge className="bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50">Payment Pending</Badge>;
   }
   return null;
 };
 
 export const getStatusBadge = (status: string) => {
-  const variants: { [key: string]: any } = {
-    pending: { variant: 'secondary', label: 'Pending' },
-    negotiating: { variant: 'secondary', label: '🔄 Negotiating', className: 'bg-warning/10 text-warning border-warning/20' },
-    confirmed: { variant: 'default', label: 'Confirmed' },
-    completed: { variant: 'outline', label: 'Completed' },
+  const variants: Record<string, BookingStatusBadgeConfig> = {
+    pending: { variant: 'secondary', label: 'Pending', className: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50' },
+    negotiating: { variant: 'secondary', label: '🔄 Negotiating', className: 'bg-violet-100 text-violet-800 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50' },
+    confirmed: { variant: 'default', label: 'Confirmed', className: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50' },
+    completed: { variant: 'outline', label: 'Completed', className: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/50' },
     cancelled: { variant: 'destructive', label: 'Cancelled' },
     declined: { variant: 'destructive', label: 'Declined' },
-    expired: { variant: 'destructive', label: 'Expired', className: 'bg-gray-100 text-gray-600 border-gray-200' },
+    expired: { variant: 'secondary', label: 'Expired', className: 'bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800/50 dark:text-gray-400 dark:border-gray-700/50' },
   };
   const config = variants[status] || variants.pending;
   return <Badge variant={config.variant} className={config.className}>{config.label}</Badge>;
@@ -113,7 +140,7 @@ const BookingCard = memo(function BookingCard({
 }: BookingCardProps) {
 
   return (
-    <Card className="premium-surface">
+    <Card className="border border-border/60 shadow-sm hover:shadow-md transition-shadow duration-200">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
@@ -185,8 +212,8 @@ const BookingCard = memo(function BookingCard({
 
         {/* Negotiation Info */}
         {booking.status === 'negotiating' && booking.negotiationHistory && booking.negotiationHistory.length > 0 && (
-          <div className="bg-warning/5 border border-warning/20 rounded-lg p-3 space-y-1">
-            <p className="text-sm font-medium text-warning">Price Negotiation</p>
+          <div className="bg-violet-50 border border-violet-200 dark:bg-violet-950/20 dark:border-violet-800/40 rounded-xl p-3 space-y-1">
+            <p className="text-sm font-medium text-violet-800 dark:text-violet-300">Price Negotiation</p>
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Your offer:</span>
               <span className="font-medium">{formatNPR(booking.offeredPrice || 0)}</span>
@@ -194,7 +221,7 @@ const BookingCard = memo(function BookingCard({
             {booking.counterPrice && (
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Guide&apos;s counter:</span>
-                <span className="font-medium text-warning">{formatNPR(booking.counterPrice)}</span>
+                <span className="font-medium text-violet-700 dark:text-violet-300">{formatNPR(booking.counterPrice)}</span>
               </div>
             )}
           </div>
@@ -246,8 +273,8 @@ const BookingCard = memo(function BookingCard({
                     await api.put(`/bookings/${booking._id}/accept-price`);
                     toast.success('Price accepted! Booking confirmed.');
                     onFetchBookings();
-                  } catch (error: any) {
-                    toast.error(error.response?.data?.message || 'Failed to accept price');
+                  } catch (error: unknown) {
+                    toast.error(getApiErrorMessage(error, 'Failed to accept price'));
                   }
                 }}
               >
@@ -278,7 +305,7 @@ const BookingCard = memo(function BookingCard({
                 Cancel Booking
               </Button>
             )}
-            {booking.status === 'completed' && (
+            {booking.status === 'completed' && !booking.review?.rating && (
               <Button
                 size="sm"
                 onClick={() => {
@@ -290,7 +317,15 @@ const BookingCard = memo(function BookingCard({
                 Leave Review
               </Button>
             )}
-            <Link href="/user/guides">
+            {booking.status === 'confirmed' && (
+              <Link href={`/user/active-trip?bookingId=${booking._id}`}>
+                <Button size="sm" variant="outline">
+                  <LocateFixed className="mr-2 h-4 w-4" />
+                  Start Live Trip
+                </Button>
+              </Link>
+            )}
+            <Link href={`/guides/${booking.guide._id}`}>
               <Button variant="outline" size="sm">
                 View Guide
               </Button>
@@ -307,6 +342,7 @@ export default function BookingsPage() {
   const [loading, setLoading] = useState(true);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [reviewDialogOpen, setReviewDialogOpen] = useState(false);
+
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [cancelReason, setCancelReason] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
@@ -336,18 +372,19 @@ export default function BookingsPage() {
     }
 
     try {
-      await api.put(`/bookings/${selectedBooking._id}/cancel`, {
+      const response = await api.put(`/bookings/${selectedBooking._id}/cancel`, {
         cancellationReason: cancelReason,
       });
-      toast.success('Booking cancelled successfully');
+      toast.success(response?.data?.message || 'Booking cancelled successfully');
       setCancelDialogOpen(false);
       setCancelReason('');
       setSelectedBooking(null);
       fetchBookings();
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to cancel booking');
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Failed to cancel booking'));
     }
   };
+
 
   const handleSubmitReview = async () => {
     if (!selectedBooking) return;
@@ -363,8 +400,8 @@ export default function BookingsPage() {
       setReviewComment('');
       setSelectedBooking(null);
       fetchBookings();
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to submit review');
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Failed to submit review'));
     }
   };
 
@@ -401,8 +438,8 @@ export default function BookingsPage() {
 
       // Submit immediately — no delay
       form.submit();
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to initiate payment');
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Failed to initiate payment'));
       setPayingBookingId(null);
     }
   };
@@ -413,8 +450,8 @@ export default function BookingsPage() {
       await api.post('/payments/cash', { bookingId });
       toast.success('Cash payment selected! Please pay the guide directly.');
       fetchBookings();
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to select cash payment');
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Failed to select cash payment'));
     } finally {
       setPayingBookingId(null);
     }
@@ -459,38 +496,34 @@ export default function BookingsPage() {
 
   return (
     <div className="space-y-6 pb-6">
-      <div className="premium-hero p-6 md:p-8">
-        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <Badge className="mb-3 border-white/25 bg-white/15 text-white backdrop-blur">
-              <Sparkles className="mr-1 h-3.5 w-3.5" />
-              Booking Control Center
-            </Badge>
-            <h1 className="premium-heading text-3xl font-bold md:text-4xl">My Bookings</h1>
-            <p className="mt-2 text-sm text-white/85 md:text-base">
-              Track confirmations, payments, negotiations, and completed trips in one place.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center">
-              <p className="text-xl font-bold">{upcomingBookings.length}</p>
-              <p className="text-xs text-white/80">Upcoming</p>
+      {/* ── Page header ── */}
+      <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Your trips</p>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">My Bookings</h1>
+          <p className="text-sm text-muted-foreground">
+            Track confirmations, payments, negotiations, and completed trips.
+          </p>
+        </div>
+
+        {/* Stat chips */}
+        <div className="mt-4 grid grid-cols-3 gap-3">
+          {[
+            { label: 'Upcoming',  value: upcomingBookings.length,  color: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-950/30',  ring: 'ring-emerald-200 dark:ring-emerald-800/50' },
+            { label: 'Completed', value: pastBookings.length,      color: 'text-blue-600 dark:text-blue-400',       bg: 'bg-blue-50 dark:bg-blue-950/30',          ring: 'ring-blue-200 dark:ring-blue-800/50' },
+            { label: 'Closed',    value: cancelledBookings.length, color: 'text-slate-600 dark:text-slate-400',     bg: 'bg-muted/60',                              ring: 'ring-border' },
+          ].map((c) => (
+            <div key={c.label} className={`flex flex-col rounded-xl p-3.5 ring-1 ${c.bg} ${c.ring}`}>
+              <span className={`text-2xl font-bold tabular-nums ${c.color}`}>{c.value}</span>
+              <span className="mt-0.5 text-xs font-medium text-muted-foreground">{c.label}</span>
             </div>
-            <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center">
-              <p className="text-xl font-bold">{pastBookings.length}</p>
-              <p className="text-xs text-white/80">Completed</p>
-            </div>
-            <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center">
-              <p className="text-xl font-bold">{cancelledBookings.length}</p>
-              <p className="text-xs text-white/80">Closed</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
       {/* Tabs */}
       <Tabs defaultValue="upcoming">
-        <TabsList className="premium-panel h-auto p-1">
+        <TabsList className="h-auto p-1">
           <TabsTrigger value="upcoming">
             Upcoming ({upcomingBookings.length})
           </TabsTrigger>
@@ -504,7 +537,7 @@ export default function BookingsPage() {
 
         <TabsContent value="upcoming" className="mt-6">
           {upcomingBookings.length === 0 ? (
-            <Card className="premium-empty">
+            <Card className="border border-dashed border-border/60 shadow-none">
               <CardContent className="py-12 text-center">
                 <Calendar className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                 <p className="font-medium">No upcoming bookings</p>
@@ -537,7 +570,7 @@ export default function BookingsPage() {
 
         <TabsContent value="past" className="mt-6">
           {pastBookings.length === 0 ? (
-            <Card className="premium-empty">
+            <Card className="border border-dashed border-border/60 shadow-none">
               <CardContent className="py-12 text-center">
                 <p className="text-muted-foreground">No past bookings</p>
               </CardContent>
@@ -563,7 +596,7 @@ export default function BookingsPage() {
 
         <TabsContent value="cancelled" className="mt-6">
           {cancelledBookings.length === 0 ? (
-            <Card className="premium-empty">
+            <Card className="border border-dashed border-border/60 shadow-none">
               <CardContent className="py-12 text-center">
                 <p className="text-muted-foreground">No cancelled bookings</p>
               </CardContent>

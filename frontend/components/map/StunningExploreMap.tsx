@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { haversineDistance, formatDistance } from '@/lib/distanceUtils';
+import { fetchSnacksAlongRoute, RouteSnackStop } from '@/lib/overpassService';
 import { Button } from '@/components/ui/button';
 import { GlassCard } from '@/components/ui/glass-card';
 import { 
@@ -117,6 +118,9 @@ function StunningMapInner({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const markersLayerRef = useRef<any>(null);
   const userLocationLayerRef = useRef<any>(null);
+  const routeLayerRef = useRef<any>(null);
+  const routeSnackLayerRef = useRef<any>(null);
+  const routeControlRef = useRef<any>(null);
   const leafletRef = useRef<any>(null);
   
   const [isReady, setIsReady] = useState(false);
@@ -129,6 +133,9 @@ function StunningMapInner({
   const [showFilters, setShowFilters] = useState(false);
   const [mapStyle, setMapStyle] = useState<'standard' | 'satellite' | 'terrain'>('standard');
   const [showLayers, setShowLayers] = useState(false);
+  const [activeRoute, setActiveRoute] = useState<{ destinationName: string; distance: string; duration: string } | null>(null);
+  const [routeSnacks, setRouteSnacks] = useState<RouteSnackStop[]>([]);
+  const [snackPanelDismissed, setSnackPanelDismissed] = useState(false);
 
   // Advanced filtering system
   const filteredDestinations = useMemo(() => {
@@ -185,6 +192,37 @@ function StunningMapInner({
     return distanceScore + ratingScore;
   };
 
+  const getFoodStopLabel = (type: RouteSnackStop['type']) => {
+    if (type === 'cafe') return 'Cafe';
+    if (type === 'fast_food') return 'Quick Bite';
+    return 'Restaurant';
+  };
+
+  const getFoodStopInitials = (type: RouteSnackStop['type']) => {
+    if (type === 'cafe') return 'CF';
+    if (type === 'fast_food') return 'QB';
+    return 'RS';
+  };
+
+  const createFoodStopMarker = (type: RouteSnackStop['type']) => `
+    <div style="
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #f97316;
+      border: 2px solid #fed7aa;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.34);
+      animation: routeFoodIn 220ms ease-out both;
+    ">${getFoodStopInitials(type)}</div>
+  `;
+
   // Initialize stunning map
   useEffect(() => {
     if (typeof window === 'undefined' || !mapContainerRef.current) return;
@@ -236,6 +274,8 @@ function StunningMapInner({
       // Create enhanced layers
       markersLayerRef.current = L.layerGroup().addTo(mapRef.current);
       userLocationLayerRef.current = L.layerGroup().addTo(mapRef.current);
+      routeLayerRef.current = L.layerGroup().addTo(mapRef.current);
+      routeSnackLayerRef.current = L.layerGroup().addTo(mapRef.current);
 
       // Custom zoom controls
       L.control.zoom({
@@ -558,8 +598,121 @@ function StunningMapInner({
     );
   }, []);
 
+  const displayRouteSnackMarkers = useCallback((snacks: RouteSnackStop[]) => {
+    if (!leafletRef.current || !routeSnackLayerRef.current) return;
+
+    const L = leafletRef.current;
+    routeSnackLayerRef.current.clearLayers();
+
+    snacks.forEach((snack) => {
+      const icon = L.divIcon({
+        html: createFoodStopMarker(snack.type),
+        className: '',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+      });
+
+      L.marker([snack.lat, snack.lng], { icon, zIndexOffset: 700 })
+        .bindPopup(`
+          <div style="min-width: 190px; padding: 8px; font-family: system-ui;">
+            <strong style="display:block; color:#111827; font-size:14px; margin-bottom:4px;">${escapeHtml(snack.name)}</strong>
+            <span style="display:inline-block; color:#f97316; font-size:12px; font-weight:700; margin-bottom:6px;">${escapeHtml(getFoodStopLabel(snack.type))}</span>
+            <p style="margin:0; color:#4b5563; font-size:12px;">${formatDistance(snack.distanceFromRoute)} from route</p>
+          </div>
+        `)
+        .addTo(routeSnackLayerRef.current);
+    });
+  }, []);
+
+  const calculateRouteToDestination = useCallback(async (destination: Destination) => {
+    if (!userLocation || !mapRef.current || !leafletRef.current) {
+      toast.error('Enable location before getting directions');
+      return;
+    }
+
+    const L = leafletRef.current;
+    const [lng, lat] = destination.location.coordinates;
+
+    if (routeControlRef.current) {
+      mapRef.current.removeControl(routeControlRef.current);
+      routeControlRef.current = null;
+    }
+    routeLayerRef.current?.clearLayers();
+    routeSnackLayerRef.current?.clearLayers();
+    setRouteSnacks([]);
+    setSnackPanelDismissed(false);
+
+    try {
+      await import('leaflet-routing-machine');
+
+      const control = (L as any).Routing.control({
+        waypoints: [
+          (L as any).latLng(userLocation[0], userLocation[1]),
+          (L as any).latLng(lat, lng),
+        ],
+        routeWhileDragging: false,
+        addWaypoints: false,
+        draggableWaypoints: false,
+        fitSelectedRoutes: true,
+        show: false,
+        collapsible: true,
+        showAlternatives: false,
+        lineOptions: {
+          styles: [{ color: '#2563eb', weight: 5, opacity: 0.85 }],
+        },
+        createMarker: () => null,
+      }).addTo(mapRef.current);
+
+      routeControlRef.current = control;
+
+      control.on('routesfound', async (event: any) => {
+        const route = event.routes[0];
+        const distanceKm = (route.summary.totalDistance / 1000).toFixed(1);
+        const durationMin = Math.round(route.summary.totalTime / 60);
+        const routeCoordinates: [number, number][] = (route.coordinates || []).map((coord: any) => [
+          coord.lat,
+          coord.lng,
+        ]);
+
+        setActiveRoute({
+          destinationName: destination.name,
+          distance: `${distanceKm} km`,
+          duration: `${Math.floor(durationMin / 60)}h ${durationMin % 60}m`,
+        });
+
+        try {
+          const snacks = await fetchSnacksAlongRoute(routeCoordinates);
+          setRouteSnacks(snacks);
+          displayRouteSnackMarkers(snacks);
+        } catch (error) {
+          console.error('Route snack search failed:', error);
+          setRouteSnacks([]);
+        }
+      });
+    } catch (error) {
+      console.error('Routing error:', error);
+      toast.error('Unable to calculate directions');
+    }
+  }, [displayRouteSnackMarkers, userLocation]);
+
+  const clearActiveRoute = useCallback(() => {
+    if (routeControlRef.current && mapRef.current) {
+      mapRef.current.removeControl(routeControlRef.current);
+      routeControlRef.current = null;
+    }
+    routeLayerRef.current?.clearLayers();
+    routeSnackLayerRef.current?.clearLayers();
+    setActiveRoute(null);
+    setRouteSnacks([]);
+  }, []);
+
+  const focusRouteSnack = useCallback((snack: RouteSnackStop) => {
+    mapRef.current?.flyTo([snack.lat, snack.lng], 17, { duration: 0.8 });
+  }, []);
+
   return (
     <div className="relative" style={{ height, width: '100%' }}>
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       {/* Stunning Map Container */}
       <div
         ref={mapContainerRef}
@@ -782,13 +935,27 @@ function StunningMapInner({
                     <span className={`px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r ${categorySystem[selectedDestination.category as keyof typeof categorySystem]?.color} text-white`}>
                       {selectedDestination.category}
                     </span>
-                    <span className="text-sm text-slate-300">⭐ {selectedDestination.rating}</span>
+                    <span className="text-sm text-slate-300">Rating {selectedDestination.rating}</span>
                     {userLocation && (
                       <span className="text-sm text-emerald-400">
-                        📍 {formatDistance(haversineDistance(userLocation[0], userLocation[1], selectedDestination.location.coordinates[1], selectedDestination.location.coordinates[0]))}
+                        {formatDistance(haversineDistance(userLocation[0], userLocation[1], selectedDestination.location.coordinates[1], selectedDestination.location.coordinates[0]))}
                       </span>
                     )}
                   </div>
+                  {activeRoute && activeRoute.destinationName === selectedDestination.name && (
+                    <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-300">
+                      <span className="text-blue-300">{activeRoute.distance}</span>
+                      <span className="text-slate-500">|</span>
+                      <span className="text-blue-300">{activeRoute.duration}</span>
+                      <button
+                        type="button"
+                        onClick={clearActiveRoute}
+                        className="text-slate-400 transition-colors hover:text-white"
+                      >
+                        Clear route
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <button
                   onClick={() => setSelectedDestination(null)}
@@ -807,10 +974,73 @@ function StunningMapInner({
                   <Share2 className="h-4 w-4 mr-2" />
                   Share
                 </Button>
-                <Button size="lg" variant="outline" className="flex-1 border-white/20 text-white hover:bg-white/10 font-semibold">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="flex-1 border-white/20 text-white hover:bg-white/10 font-semibold"
+                  onClick={() => {
+                    if (selectedDestination) {
+                      calculateRouteToDestination(selectedDestination);
+                    }
+                  }}
+                >
                   <Navigation className="h-4 w-4 mr-2" />
                   Get Directions
                 </Button>
+              </div>
+            </GlassCard>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Route Food Stops */}
+      <AnimatePresence>
+        {routeSnacks.length > 0 && !snackPanelDismissed && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            className={`absolute left-6 right-6 z-[1000] ${selectedDestination ? 'bottom-48' : 'bottom-6'}`}
+          >
+            <GlassCard className="border-white/20 bg-slate-950/90 p-4 backdrop-blur-xl">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Utensils className="h-4 w-4 text-orange-300" />
+                  <div>
+                    <p className="text-sm font-semibold text-white">Food stops on your route</p>
+                    <p className="text-xs text-slate-400">{routeSnacks.length} found near the route corridor</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSnackPanelDismissed(true)}
+                  className="rounded-md p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                  aria-label="Dismiss food stops"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {routeSnacks.map((snack) => (
+                  <button
+                    key={`${snack.type}-${snack.id}`}
+                    type="button"
+                    onClick={() => focusRouteSnack(snack)}
+                    className="min-w-[170px] rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left transition-colors hover:border-orange-300/50 hover:bg-orange-500/10"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white">
+                        {getFoodStopInitials(snack.type)}
+                      </span>
+                      <span className="truncate text-sm font-semibold text-white">{snack.name}</span>
+                    </div>
+                    <div className="mt-1 flex items-center gap-2 pl-9 text-xs text-slate-400">
+                      <span>{getFoodStopLabel(snack.type)}</span>
+                      <span>|</span>
+                      <span>{formatDistance(snack.distanceFromRoute)}</span>
+                    </div>
+                  </button>
+                ))}
               </div>
             </GlassCard>
           </motion.div>
@@ -836,6 +1066,21 @@ function StunningMapInner({
         .stunning-marker:hover {
           transform: scale(1.1);
           transition: transform 0.2s ease;
+        }
+
+        :global(.leaflet-routing-container) {
+          display: none !important;
+        }
+
+        @keyframes routeFoodIn {
+          from {
+            opacity: 0;
+            transform: scale(0.72);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
         }
 
         .stunning-popup .leaflet-popup-content-wrapper {

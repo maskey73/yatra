@@ -6,7 +6,7 @@ export function useAuthEvents() {
   const router = useRouter();
 
   const handleUnauthorized = useCallback((event: CustomEvent) => {
-    const { message, from } = event.detail;
+    const { message } = event.detail;
     
     // Show user-friendly message
     toast.error(message || 'Session expired. Please login again.');

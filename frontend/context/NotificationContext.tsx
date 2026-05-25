@@ -1,8 +1,9 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { io, Socket } from 'socket.io-client';
+import type { Socket } from 'socket.io-client';
 import { AuthContext } from './AuthContext';
+import { useSocket } from './SocketContext';
 import api from '@/lib/api';
 
 type NotificationPayload = Record<string, unknown>;
@@ -30,9 +31,9 @@ export const NotificationContext = createContext<NotificationContextType | null>
 
 export function NotificationProvider({ children }: { children: ReactNode }) {
   const auth = useContext(AuthContext);
+  const { socket } = useSocket();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [socket, setSocket] = useState<Socket | null>(null);
 
   const fetchNotifications = useCallback(async () => {
     try {
@@ -54,36 +55,22 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
   // Connect to Socket.io when user logs in
   useEffect(() => {
-    if (!auth?.user) {
+    if (!auth?.user || !socket) {
       return;
     }
 
-    const token = localStorage.getItem('token');
-    if (!token) {
-      return;
-    }
-
-    const newSocket = io(process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:5000', {
-      auth: { token }
-    });
-
-    newSocket.on('connect', () => {
-      setSocket(newSocket);
+    queueMicrotask(() => {
       void fetchNotifications();
       void fetchUnreadCount();
     });
 
-    newSocket.on('disconnect', () => {
-      setSocket(null);
-    });
-
-    newSocket.on('notification', (notification: Notification) => {
+    const handleNotification = (notification: Notification) => {
       setNotifications(prev => [notification, ...prev]);
       setUnreadCount(prev => prev + 1);
-    });
+    };
 
     // Booking negotiation events
-    newSocket.on('booking:new-request', (data: NotificationPayload) => {
+    const handleNewRequest = (data: NotificationPayload) => {
       const touristName = typeof data.touristName === 'string' ? data.touristName : 'A tourist';
       const notif: Notification = {
         _id: `booking-req-${Date.now()}`,
@@ -96,9 +83,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       };
       setNotifications(prev => [notif, ...prev]);
       setUnreadCount(prev => prev + 1);
-    });
+    };
 
-    newSocket.on('booking:counter-offer', (data: NotificationPayload) => {
+    const handleCounterOffer = (data: NotificationPayload) => {
       const counterPrice = typeof data.counterPrice === 'number' || typeof data.counterPrice === 'string'
         ? data.counterPrice
         : '';
@@ -113,9 +100,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       };
       setNotifications(prev => [notif, ...prev]);
       setUnreadCount(prev => prev + 1);
-    });
+    };
 
-    newSocket.on('booking:accepted', (data: NotificationPayload) => {
+    const handleAccepted = (data: NotificationPayload) => {
       const agreedPrice = typeof data.agreedPrice === 'number' || typeof data.agreedPrice === 'string'
         ? data.agreedPrice
         : '';
@@ -130,9 +117,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       };
       setNotifications(prev => [notif, ...prev]);
       setUnreadCount(prev => prev + 1);
-    });
+    };
 
-    newSocket.on('booking:declined', (data: NotificationPayload) => {
+    const handleDeclined = (data: NotificationPayload) => {
       const notif: Notification = {
         _id: `declined-${Date.now()}`,
         type: 'booking_declined',
@@ -144,16 +131,28 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       };
       setNotifications(prev => [notif, ...prev]);
       setUnreadCount(prev => prev + 1);
-    });
+    };
 
-    newSocket.on('connect_error', (err) => {
+    const handleConnectError = (err: Error) => {
       console.error('Socket connection error:', err.message);
-    });
+    };
+
+    socket.on('notification', handleNotification);
+    socket.on('booking:new-request', handleNewRequest);
+    socket.on('booking:counter-offer', handleCounterOffer);
+    socket.on('booking:accepted', handleAccepted);
+    socket.on('booking:declined', handleDeclined);
+    socket.on('connect_error', handleConnectError);
 
     return () => {
-      newSocket.disconnect();
+      socket.off('notification', handleNotification);
+      socket.off('booking:new-request', handleNewRequest);
+      socket.off('booking:counter-offer', handleCounterOffer);
+      socket.off('booking:accepted', handleAccepted);
+      socket.off('booking:declined', handleDeclined);
+      socket.off('connect_error', handleConnectError);
     };
-  }, [auth?.user, fetchNotifications, fetchUnreadCount]);
+  }, [auth?.user, fetchNotifications, fetchUnreadCount, socket]);
 
   const markAsRead = async (id: string) => {
     try {

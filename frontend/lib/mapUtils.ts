@@ -1,5 +1,6 @@
 // Re-export from single source of truth
 export { haversineDistance as getDistance, haversineDistance, formatDistance } from '@/lib/distanceUtils';
+import { haversineDistance } from '@/lib/distanceUtils';
 
 // Get nearby attractions within a certain radius
 export function getNearbyAttractions<T extends { location?: { coordinates?: [number, number] } }>(
@@ -8,7 +9,6 @@ export function getNearbyAttractions<T extends { location?: { coordinates?: [num
   attractions: T[],
   radiusKm: number = 50
 ): (T & { distance: number })[] {
-  const { haversineDistance } = require('@/lib/distanceUtils');
   return attractions
     .filter((attraction) => attraction.location?.coordinates)
     .map((attraction) => {

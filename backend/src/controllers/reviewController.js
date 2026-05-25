@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Review = require('../models/Review');
 const User = require('../models/User');
 const Booking = require('../models/Booking');
@@ -28,21 +29,16 @@ exports.createReview = async (req, res) => {
       });
     }
 
-    // Check if user is part of the booking
-    const isReviewer = booking.tourist.toString() === req.user.id || 
-                       booking.guide.toString() === req.user.id;
-    
-    if (!isReviewer) {
+    // H-6/C-3: Only tourists may review (guide → tourist direction disabled to prevent retaliation)
+    if (booking.tourist.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
-        message: 'Not authorized to review this booking'
+        message: 'Only the tourist can leave a review for this booking'
       });
     }
 
-    // Determine reviewee
-    const revieweeId = booking.tourist.toString() === req.user.id
-      ? booking.guide
-      : booking.tourist;
+    // Tourist always reviews the guide
+    const revieweeId = booking.guide;
 
     // Check if already reviewed
     const existingReview = await Review.findOne({
@@ -55,6 +51,11 @@ exports.createReview = async (req, res) => {
         success: false,
         message: 'You have already reviewed this booking'
       });
+    }
+
+    // M-2: Validate comment before hitting Mongoose (avoids 500 from ValidationError)
+    if (!comment || comment.trim().length === 0) {
+      return res.status(400).json({ success: false, message: 'Comment is required' });
     }
 
     // Create review
@@ -103,12 +104,23 @@ exports.createReview = async (req, res) => {
 // @access  Public
 exports.getGuideReviews = async (req, res) => {
   try {
-    const reviews = await Review.find({ reviewee: req.params.guideId })
+    // H-5: Paginate — no unbounded fetch
+    const page  = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, parseInt(req.query.limit, 10) || 20);
+    const filter = { reviewee: req.params.guideId };
+
+    const total   = await Review.countDocuments(filter);
+    const reviews = await Review.find(filter)
       .populate('reviewer', 'name avatar country')
-      .sort('-createdAt');
+      .sort('-createdAt')
+      .skip((page - 1) * limit)
+      .limit(limit);
 
     res.status(200).json({
       success: true,
+      total,
+      page,
+      pages: Math.ceil(total / limit),
       count: reviews.length,
       data: reviews
     });
@@ -145,8 +157,9 @@ exports.markHelpful = async (req, res) => {
       });
     }
 
-    // Prevent repeat voting by the same user
-    if (review.helpfulVoters.map(id => id.toString()).includes(userId)) {
+    // M-7: Use a DB-level exists check instead of loading the whole voters array into memory
+    const alreadyVoted = await Review.exists({ _id: review._id, helpfulVoters: req.user.id });
+    if (alreadyVoted) {
       return res.status(400).json({
         success: false,
         message: 'You have already marked this review as helpful'
@@ -215,17 +228,17 @@ exports.respondToReview = async (req, res) => {
   }
 };
 
-// Helper function to update user rating
+// C-1/C-2: Use aggregation — avoids loading the entire review collection into memory,
+// and stores rating as a Number (not a string from toFixed)
 async function updateUserRating(userId) {
-  const reviews = await Review.find({ reviewee: userId, rating: { $exists: true, $ne: null } });
-  
-  if (reviews.length === 0) return;
-
-  const avgRating = reviews.reduce((sum, review) => sum + (review.rating || 0), 0) / reviews.length;
-
+  const agg = await Review.aggregate([
+    { $match: { reviewee: new mongoose.Types.ObjectId(userId), rating: { $exists: true, $ne: null } } },
+    { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } }
+  ]);
+  const { avg = 0, count = 0 } = agg[0] || {};
   await User.findByIdAndUpdate(userId, {
-    rating: avgRating.toFixed(1),
-    reviewCount: reviews.length
+    rating: Math.round(avg * 10) / 10,
+    reviewCount: count
   });
 }
 
@@ -306,12 +319,23 @@ exports.addDestinationReview = async (req, res) => {
 // @access  Public
 exports.getDestinationReviews = async (req, res) => {
   try {
-    const reviews = await Review.find({ destination: req.params.destinationId })
+    // L-7: Paginate — same pattern as getGuideReviews
+    const page  = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, parseInt(req.query.limit, 10) || 20);
+    const filter = { destination: req.params.destinationId };
+
+    const total   = await Review.countDocuments(filter);
+    const reviews = await Review.find(filter)
       .populate('reviewer', 'name avatar')
-      .sort('-createdAt');
+      .sort('-createdAt')
+      .skip((page - 1) * limit)
+      .limit(limit);
 
     res.status(200).json({
       success: true,
+      total,
+      page,
+      pages: Math.ceil(total / limit),
       count: reviews.length,
       data: reviews
     });
@@ -324,16 +348,15 @@ exports.getDestinationReviews = async (req, res) => {
   }
 };
 
-// Helper function to update destination rating
+// C-1: Use aggregation for destination rating too — same N+1 issue as updateUserRating
 async function updateDestinationRating(destinationId) {
-  const reviews = await Review.find({ destination: destinationId, rating: { $exists: true, $ne: null } });
-  
-  if (reviews.length === 0) return;
-
-  const avgRating = reviews.reduce((sum, review) => sum + (review.rating || 0), 0) / reviews.length;
-
+  const agg = await Review.aggregate([
+    { $match: { destination: new mongoose.Types.ObjectId(destinationId), rating: { $exists: true, $ne: null } } },
+    { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } }
+  ]);
+  const { avg = 0, count = 0 } = agg[0] || {};
   await Destination.findByIdAndUpdate(destinationId, {
-    rating: Math.round(avgRating * 10) / 10,
-    reviewCount: reviews.length
+    rating: Math.round(avg * 10) / 10,
+    reviewCount: count
   });
 }

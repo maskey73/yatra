@@ -10,13 +10,16 @@ import { AppContent } from '@/components/layout/AppContent';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { AdminPortalSkeleton } from '@/components/ui/skeleton-cards';
 import { Button } from '@/components/ui/button';
-import { BarChart3, BookOpen, LayoutDashboard, MapPin, Settings, Shield, Users } from 'lucide-react';
+import { BarChart3, BookOpen, LayoutDashboard, LocateFixed, MapPin, Settings, Shield, Users, Percent, Banknote } from 'lucide-react';
 
 const adminNavItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/guides', label: 'Guides', icon: Users },
   { href: '/admin/places', label: 'Places', icon: MapPin },
+  { href: '/admin/map', label: 'Live Map', icon: LocateFixed },
   { href: '/admin/bookings', label: 'Bookings', icon: BookOpen },
+  { href: '/admin/commissions', label: 'Commissions', icon: Percent },
+  { href: '/admin/payouts', label: 'Payouts', icon: Banknote },
   { href: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
@@ -55,10 +58,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         return 'Place verification and quality checks';
       case '/admin/bookings':
         return 'Booking monitoring and intervention';
+      case '/admin/commissions':
+        return 'Track platform commissions and guide earnings';
+      case '/admin/payouts':
+        return 'Manage and process payments to guides';
+      case '/admin/map':
+        return 'Live sessions, SOS alerts, and place coverage';
       case '/admin/settings':
         return 'Administration settings';
-      default:
-        return '';
     }
   };
 

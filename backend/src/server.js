@@ -5,6 +5,10 @@ const connectDB = require('./config/database');
 const { Server } = require('socket.io');
 const { verifyToken } = require('./utils/jwt');
 const { validateEnv } = require('./config/envValidation');
+const { registerLocationHandlers } = require('./sockets/locationHandler');
+const cron = require('node-cron');
+const Booking = require('./models/Booking');
+const { createAndEmit } = require('./utils/notificationService');
 
 // Validate environment variables before starting
 validateEnv();
@@ -13,6 +17,62 @@ const PORT = process.env.PORT || 5000;
 
 // Connect to database
 connectDB();
+
+// ─── Scheduled Jobs ──────────────────────────────────────────────────────────
+
+// M-4: Expire stale pending/negotiating bookings every 15 minutes.
+// Without this, phantom bookings only expire when a party hits getMyBookings/getMyRequests.
+cron.schedule('*/15 * * * *', async () => {
+  try {
+    await Booking.expireStaleBookings();
+  } catch (err) {
+    console.error('Cron (expireStaleBookings) error:', err.message);
+  }
+});
+
+// L-2: Fire pre-trip reminders for confirmed bookings starting within the next 24 hours.
+// Runs every hour. Uses reminderSent flag to prevent duplicate notifications.
+cron.schedule('0 * * * *', async () => {
+  try {
+    const now = new Date();
+    const in24h = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+
+    const upcomingBookings = await Booking.find({
+      status: 'confirmed',
+      startDate: { $gte: now, $lte: in24h },
+      reminderSent: { $ne: true }
+    }).select('_id tourist guide startDate');
+
+    for (const booking of upcomingBookings) {
+      const startStr = new Date(booking.startDate).toLocaleDateString();
+      await Promise.allSettled([
+        createAndEmit(
+          booking.tourist.toString(),
+          'trip_reminder',
+          'Trip Reminder',
+          `Your trip starts tomorrow (${startStr}). Have a great journey!`,
+          { bookingId: booking._id }
+        ),
+        createAndEmit(
+          booking.guide.toString(),
+          'trip_reminder',
+          'Trip Reminder',
+          `You have a trip starting tomorrow (${startStr}). Be prepared!`,
+          { bookingId: booking._id }
+        )
+      ]);
+      await Booking.updateOne({ _id: booking._id }, { $set: { reminderSent: true } });
+    }
+
+    if (upcomingBookings.length > 0) {
+      console.log(`⏰ Sent pre-trip reminders for ${upcomingBookings.length} booking(s)`);
+    }
+  } catch (err) {
+    console.error('Cron (tripReminders) error:', err.message);
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
 
 // Create HTTP server
 const server = http.createServer(app);
@@ -71,10 +131,23 @@ io.use(async (socket, next) => {
 
 io.on('connection', (socket) => {
   userSocketMap.set(socket.userId, socket.id);
+  socket.join(`user:${socket.userId}`);
+
+  if (socket.userRole === 'admin') {
+    socket.join('admins');
+  }
+
+  if (socket.userRole === 'guide') {
+    socket.join(`guide:${socket.userId}`);
+  }
 
   // Guide goes online/offline
-  socket.on('guide:toggle-online', (isOnline) => {
+  socket.on('guide:toggle-online', (payload) => {
     if (socket.userRole !== 'guide') return;
+
+    const isOnline = typeof payload === 'boolean'
+      ? payload
+      : Boolean(payload?.online ?? payload?.isOnline);
 
     if (isOnline) {
       onlineGuides.add(socket.userId);
@@ -93,34 +166,58 @@ io.on('connection', (socket) => {
     socket.emit('guides:online-list', Array.from(onlineGuides));
   });
 
-  // Booking negotiation events
+  // Booking negotiation events — validate all payloads before relaying
+  const mongoose = require('mongoose');
+
   socket.on('booking:counter-offer', async (data) => {
+    if (!data || typeof data !== 'object') return;
     const { bookingId, price, message, targetUserId } = data;
+
+    // Validate bookingId is a valid Mongo ObjectId
+    if (!bookingId || !mongoose.Types.ObjectId.isValid(bookingId)) return;
+    // Validate price is a finite positive number — rejects NaN, Infinity, strings
+    const safePrice = Number(price);
+    if (!Number.isFinite(safePrice) || safePrice <= 0) return;
+    // Validate targetUserId exists and is not the caller (prevents self-routing)
+    if (!targetUserId || targetUserId === socket.userId) return;
+
     const targetSocketId = userSocketMap.get(targetUserId);
     if (targetSocketId) {
       io.to(targetSocketId).emit('booking:counter-offer', {
         bookingId,
-        price,
-        message,
+        price: safePrice,
+        message: typeof message === 'string' ? message.slice(0, 500) : '',
         from: socket.userId
       });
     }
   });
 
   socket.on('booking:accept-price', async (data) => {
+    if (!data || typeof data !== 'object') return;
     const { bookingId, targetUserId, agreedPrice } = data;
+
+    if (!bookingId || !mongoose.Types.ObjectId.isValid(bookingId)) return;
+    const safeAgreed = Number(agreedPrice);
+    if (!Number.isFinite(safeAgreed) || safeAgreed <= 0) return;
+    if (!targetUserId || targetUserId === socket.userId) return;
+
     const targetSocketId = userSocketMap.get(targetUserId);
     if (targetSocketId) {
       io.to(targetSocketId).emit('booking:price-accepted', {
         bookingId,
-        agreedPrice,
+        agreedPrice: safeAgreed,
         from: socket.userId
       });
     }
   });
 
   socket.on('booking:decline', async (data) => {
+    if (!data || typeof data !== 'object') return;
     const { bookingId, targetUserId } = data;
+
+    if (!bookingId || !mongoose.Types.ObjectId.isValid(bookingId)) return;
+    if (!targetUserId || targetUserId === socket.userId) return;
+
     const targetSocketId = userSocketMap.get(targetUserId);
     if (targetSocketId) {
       io.to(targetSocketId).emit('booking:declined', {
@@ -130,8 +227,12 @@ io.on('connection', (socket) => {
     }
   });
 
+  registerLocationHandlers({ io, socket });
+
   socket.on('disconnect', () => {
-    userSocketMap.delete(socket.userId);
+    if (userSocketMap.get(socket.userId) === socket.id) {
+      userSocketMap.delete(socket.userId);
+    }
 
     // Auto-offline guide on disconnect
     if (onlineGuides.has(socket.userId)) {

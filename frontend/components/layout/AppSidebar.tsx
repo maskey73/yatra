@@ -1,16 +1,14 @@
 'use client';
 
-import { useContext, useMemo, useState } from 'react';
+import { useContext, useState } from 'react';
 import type { ComponentType } from 'react';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { AuthContext } from '@/context/AuthContext';
-import { ChevronDown, LogOut, User } from 'lucide-react';
+import { ChevronDown, Compass, LogOut, User } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 interface SidebarItem {
   href: string;
@@ -36,54 +34,62 @@ interface AppSidebarProps {
 }
 
 const roleLabels: Record<string, string> = {
-  admin: 'Admin Workspace',
-  guide: 'Guide Workspace',
+  admin:   'Admin Workspace',
+  guide:   'Guide Workspace',
   tourist: 'Traveler Workspace',
 };
 
 const profileHrefs: Record<string, string> = {
-  admin: '/admin/settings',
-  guide: '/guide/profile',
+  admin:   '/admin/settings',
+  guide:   '/guide/profile',
   tourist: '/user/profile',
+};
+
+/* Role-accent dot colours (small pill beside name) */
+const roleAccentClass: Record<string, string> = {
+  admin:   'bg-violet-400',
+  guide:   'bg-emerald-400',
+  tourist: 'bg-sky-400',
 };
 
 export function AppSidebar({
   items,
   user,
-  variant = 'discovery',
   isMobile = false,
-  isOpen = true,
+  isOpen   = true,
   onClose,
   className,
 }: AppSidebarProps) {
-  const pathname = usePathname();
-  const auth = useContext(AuthContext);
-  const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const pathname       = usePathname();
+  const auth           = useContext(AuthContext);
+  const [expanded, setExpanded] = useState<string[]>([]);
 
-  const surfaceClasses = useMemo(() => {
-    if (variant === 'transaction') {
-      return 'bg-card border-r border-border';
-    }
-    return 'bg-card border-r border-border';
-  }, [variant]);
+  const role       = user?.role ?? 'tourist';
+  const accentDot  = roleAccentClass[role] ?? roleAccentClass.tourist;
 
-  const isActive = (href: string) => {
-    if (href === pathname) return true;
-    if (href !== '/' && pathname.startsWith(`${href}/`)) return true;
-    return false;
-  };
+  const isActive = (href: string) =>
+    href === pathname || (href !== '/' && pathname.startsWith(`${href}/`));
 
-  const toggleExpanded = (href: string) => {
-    setExpandedItems((prev) =>
-      prev.includes(href) ? prev.filter((item) => item !== href) : [...prev, href]
+  const toggleExpanded = (href: string) =>
+    setExpanded(prev =>
+      prev.includes(href) ? prev.filter(h => h !== href) : [...prev, href]
     );
-  };
 
+  /* ── Avatar initials fallback ── */
+  const initials = (name?: string) =>
+    (name ?? 'U').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+  /* ── Render a single nav item ── */
   const renderItem = (item: SidebarItem, level = 0) => {
-    const active = isActive(item.href);
+    const active      = isActive(item.href);
     const hasChildren = (item.children?.length ?? 0) > 0;
-    const isExpanded = expandedItems.includes(item.href);
-    const Icon = item.icon;
+    const isExpanded  = expanded.includes(item.href);
+    const Icon        = item.icon;
+
+    const baseClass = cn(
+      'group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150',
+      level > 0 && 'ml-4'
+    );
 
     if (hasChildren) {
       return (
@@ -92,39 +98,35 @@ export function AppSidebar({
             type="button"
             onClick={() => toggleExpanded(item.href)}
             className={cn(
-              'w-full group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors',
-              'text-muted-foreground hover:text-foreground hover:bg-muted/60',
-              active && 'bg-muted text-foreground',
-              level > 0 && 'ml-5'
+              baseClass,
+              active
+                ? 'bg-white/15 text-white'
+                : 'text-white/65 hover:bg-white/10 hover:text-white'
             )}
           >
-            <Icon className="h-4 w-4 flex-shrink-0" />
+            <span className={cn(
+              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-150',
+              active ? 'bg-white/20' : 'group-hover:bg-white/10'
+            )}>
+              <Icon className="h-4 w-4" />
+            </span>
             <span className="flex-1 truncate text-left">{item.label}</span>
             {item.badge ? (
-              <Badge variant="secondary" className="h-5 min-w-5 justify-center text-xs">
+              <Badge variant="secondary" className="h-5 min-w-5 justify-center bg-white/20 text-white border-0 text-[10px]">
                 {item.badge}
               </Badge>
             ) : null}
-            <ChevronDown
-              className={cn('h-4 w-4 opacity-60 transition-transform', isExpanded && 'rotate-180')}
-            />
+            <ChevronDown className={cn(
+              'h-3.5 w-3.5 opacity-60 transition-transform duration-200',
+              isExpanded && 'rotate-180'
+            )} />
           </button>
 
-          <AnimatePresence>
-            {isExpanded && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden"
-              >
-                <div className="mt-1 space-y-1">
-                  {item.children?.map((child) => renderItem(child, level + 1))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {isExpanded && (
+            <div className="mt-0.5 space-y-0.5 overflow-hidden">
+              {item.children?.map(child => renderItem(child, level + 1))}
+            </div>
+          )}
         </div>
       );
     }
@@ -133,21 +135,32 @@ export function AppSidebar({
       <Link
         key={item.href}
         href={item.href}
-        onClick={() => {
-          if (isMobile) onClose?.();
-        }}
+        onClick={() => { if (isMobile) onClose?.(); }}
         className={cn(
-          'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors',
+          baseClass,
           active
-            ? 'bg-primary text-primary-foreground'
-            : 'text-muted-foreground hover:text-foreground hover:bg-muted/60',
-          level > 0 && 'ml-5'
+            ? /* white pill — StayFun active style */
+              'bg-white text-[hsl(228_72%_12%)] shadow-[0_2px_8px_rgba(0,0,0,0.20)] font-semibold'
+            : 'text-white/65 hover:bg-white/10 hover:text-white'
         )}
       >
-        <Icon className="h-4 w-4 flex-shrink-0" />
+        <span className={cn(
+          'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-150',
+          active
+            ? 'bg-[hsl(228_72%_12%)]/10'
+            : 'group-hover:bg-white/10'
+        )}>
+          <Icon className="h-4 w-4" />
+        </span>
         <span className="flex-1 truncate">{item.label}</span>
         {item.badge ? (
-          <Badge variant={active ? 'secondary' : 'outline'} className="h-5 min-w-5 justify-center text-xs">
+          <Badge
+            variant={active ? 'outline' : 'secondary'}
+            className={cn(
+              'h-5 min-w-5 justify-center text-[10px] border-0',
+              active ? 'bg-[hsl(228_72%_12%)]/10 text-[hsl(228_72%_12%)]' : 'bg-white/20 text-white'
+            )}
+          >
             {item.badge}
           </Badge>
         ) : null}
@@ -156,73 +169,103 @@ export function AppSidebar({
   };
 
   const sidebarContent = (
-    <aside className={cn('flex h-full w-64 flex-col', surfaceClasses, className)}>
-      <div className="border-b border-border px-5 py-5">
-        <Link href={user ? profileHrefs[user.role] ?? '/' : '/'} className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M4 17l4.5-6 3.5 4 2.8-3.6 5.2 5.6" />
-              <path d="M5 19h14" />
-              <circle cx="17" cy="6.5" r="1.8" fill="currentColor" stroke="none" />
-            </svg>
+    <aside
+      className={cn(
+        'flex h-full w-64 flex-col',
+        /* Sidebar always uses the --sidebar-background token which is dark green */
+        'bg-sidebar text-sidebar-foreground',
+        /* subtle right separator */
+        'border-r border-sidebar-border',
+        className
+      )}
+    >
+      {/* ── Brand header ── */}
+      <div className="px-5 py-5">
+        <Link
+          href={user ? (profileHrefs[user.role] ?? '/') : '/'}
+          className="flex items-center gap-3 group"
+        >
+          {/* Logo mark */}
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 transition-all group-hover:bg-white/20">
+            <Compass className="h-5 w-5 text-white" />
           </div>
+
           <div>
-            <p className="text-lg font-semibold leading-tight">Yatra</p>
-            <p className="text-xs text-muted-foreground">{user ? roleLabels[user.role] ?? 'Workspace' : 'Workspace'}</p>
+            <p className="text-base font-bold leading-tight tracking-tight text-white">
+              Yatra
+            </p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">
+              {user ? (roleLabels[user.role] ?? 'Workspace') : 'Workspace'}
+            </p>
           </div>
         </Link>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">{items.map((item) => renderItem(item))}</nav>
+      {/* ── Divider ── */}
+      <div className="mx-5 h-px bg-white/10" />
 
+      {/* ── Navigation ── */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
+        {/* Section label */}
+        <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35">
+          Navigation
+        </p>
+        {items.map(item => renderItem(item))}
+      </nav>
+
+      {/* ── User footer ── */}
       {user ? (
-        <div className="border-t border-border px-3 py-4">
-          <div className="mb-3 flex items-center gap-3 rounded-xl px-2 py-2">
-            <div className="relative h-8 w-8 flex-shrink-0 overflow-hidden rounded-full border border-border">
-              <Image
-                src={user.avatar || '/placeholder.svg'}
-                alt={user.name}
-                fill
-                className="object-cover"
-              />
+        <div className="border-t border-white/10 px-4 py-4">
+          <div className="flex items-center gap-3">
+            {/* Avatar */}
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl ring-2 ring-white/20">
+              {user.avatar ? (
+                <Image
+                  src={user.avatar}
+                  alt={user.name}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-white/20 text-xs font-bold text-white">
+                  {initials(user.name)}
+                </div>
+              )}
+              {/* Online dot */}
+              <span className={cn(
+                'absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-sidebar',
+                accentDot
+              )} />
             </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{user.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-            </div>
-          </div>
 
-          <div className="flex gap-1.5">
-            <Link
-              href={profileHrefs[user.role] ?? '/'}
-              className="flex-1"
-              onClick={() => {
-                if (isMobile) onClose?.();
-              }}
-            >
-              <Button variant="outline" size="sm" className="w-full text-xs">
-                <User className="mr-1.5 h-3.5 w-3.5" />
-                Profile
-              </Button>
-            </Link>
-            <Button
-              variant="outline"
-              size="sm"
-              className="px-2.5"
-              onClick={() => auth?.logout()}
-              title="Logout"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-            </Button>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-white leading-tight">
+                {user.name}
+              </p>
+              <p className="truncate text-[11px] text-white/45 leading-tight capitalize">
+                {user.role === 'tourist' ? 'Traveler' : user.role}
+              </p>
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex items-center gap-1">
+              <Link
+                href={profileHrefs[user.role] ?? '/'}
+                onClick={() => { if (isMobile) onClose?.(); }}
+                title="My Profile"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <User className="h-3.5 w-3.5" />
+              </Link>
+              <button
+                type="button"
+                title="Logout"
+                onClick={() => auth?.logout()}
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-red-500/20 hover:text-red-300"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -233,28 +276,15 @@ export function AppSidebar({
     return sidebarContent;
   }
 
-  return (
-    <AnimatePresence>
-      {isOpen ? (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/40"
-            onClick={onClose}
-          />
-          <motion.div
-            initial={{ x: -280 }}
-            animate={{ x: 0 }}
-            exit={{ x: -280 }}
-            transition={{ type: 'spring', damping: 26, stiffness: 230 }}
-            className="fixed left-0 top-0 z-50 h-full"
-          >
-            {sidebarContent}
-          </motion.div>
-        </>
-      ) : null}
-    </AnimatePresence>
-  );
+  return isOpen ? (
+    <>
+      <div
+        className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <div className="fixed left-0 top-0 z-50 h-full animate-in slide-in-from-left-3 duration-200">
+        {sidebarContent}
+      </div>
+    </>
+  ) : null;
 }

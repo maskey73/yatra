@@ -43,13 +43,6 @@ const categoryColors: Record<string, string> = {
   Urban: 'bg-blue-500',
 };
 
-const categoryLabels: Record<string, string> = {
-  Adventure: 'Adventure',
-  Nature: 'Nature',
-  Religious: 'Temple',
-  Cultural: 'Culture',
-  Urban: 'City',
-};
 function fuzzyMatch(str: string, query: string): boolean {
   const strLower = str.toLowerCase();
   const queryLower = query.toLowerCase();
@@ -184,8 +177,35 @@ export function SmartSearchBox({
       return;
     }
 
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
+    interface SpeechRecognitionResult {
+      readonly transcript: string;
+    }
+    interface SpeechRecognitionResultList {
+      readonly length: number;
+      item(index: number): { readonly [index: number]: SpeechRecognitionResult };
+      readonly [index: number]: { readonly [index: number]: SpeechRecognitionResult };
+    }
+    interface SpeechRecognitionEvent extends Event {
+      readonly results: SpeechRecognitionResultList;
+    }
+    interface ISpeechRecognition extends EventTarget {
+      lang: string;
+      continuous: boolean;
+      interimResults: boolean;
+      onstart: (() => void) | null;
+      onresult: ((event: SpeechRecognitionEvent) => void) | null;
+      onerror: (() => void) | null;
+      onend: (() => void) | null;
+      start(): void;
+    }
+    type SpeechRecognitionWindow = Window & {
+      SpeechRecognition?: new () => ISpeechRecognition;
+      webkitSpeechRecognition?: new () => ISpeechRecognition;
+    };
+    const w = window as SpeechRecognitionWindow;
+    const SpeechRecognitionAPI = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SpeechRecognitionAPI) return;
+    const recognition = new SpeechRecognitionAPI();
     
     recognition.lang = 'en-US';
     recognition.continuous = false;
@@ -195,7 +215,7 @@ export function SmartSearchBox({
       setIsListening(true);
     };
     
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: SpeechRecognitionEvent) => {
       const transcript = event.results[0][0].transcript;
       setQuery(transcript);
       onSearch(transcript);

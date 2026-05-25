@@ -9,12 +9,7 @@ import {
   MapPin, 
   Compass,
   Sun,
-  Cloud,
-  Umbrella,
   MessageCircle,
-  Lightbulb,
-  Navigation,
-  Star,
   X,
   ChevronRight,
   Route,
@@ -83,81 +78,81 @@ export function AITravelAssistant({
   );
 
   // Generate AI insights based on context
-  useEffect(() => {
-    const generateInsights = (): AIInsight[] => {
-      const newInsights: AIInsight[] = [];
-      const hour = new Date().getHours();
+  const generateInsights = useCallback((): AIInsight[] => {
+    const newInsights: AIInsight[] = [];
+    const hour = new Date().getHours();
 
-      // 1. Time-based suggestions
-      if (hour >= 5 && hour < 11) {
-        newInsights.push({
-          type: 'time-based',
-          title: 'Good Morning! ☀️',
-          description: 'Perfect time for sunrise viewpoints and morning temple visits',
-          destinations: getDestinationsByCategory('Religious').slice(0, 2),
-          icon: <Sun className="h-5 w-5 text-amber-400" />
-        });
-      } else if (hour >= 17 && hour < 19) {
-        newInsights.push({
-          type: 'time-based',
-          title: 'Evening Views 🌅',
-          description: 'Catch the sunset at these scenic spots',
-          destinations: getDestinationsByCategory('Nature').slice(0, 2),
-          icon: <Sun className="h-5 w-5 text-orange-400" />
-        });
-      }
+    // 1. Time-based suggestions
+    if (hour >= 5 && hour < 11) {
+      newInsights.push({
+        type: 'time-based',
+        title: 'Good Morning! ☀️',
+        description: 'Perfect time for sunrise viewpoints and morning temple visits',
+        destinations: getDestinationsByCategory('Religious').slice(0, 2),
+        icon: <Sun className="h-5 w-5 text-amber-400" />
+      });
+    } else if (hour >= 17 && hour < 19) {
+      newInsights.push({
+        type: 'time-based',
+        title: 'Evening Views 🌅',
+        description: 'Catch the sunset at these scenic spots',
+        destinations: getDestinationsByCategory('Nature').slice(0, 2),
+        icon: <Sun className="h-5 w-5 text-orange-400" />
+      });
+    }
 
-      // 2. Trending near you
-      if (nearbyDestinations.length > 0) {
-        newInsights.push({
-          type: 'trending',
-          title: 'Trending Near You',
-          description: `Found ${nearbyDestinations.length} popular destinations nearby`,
-          destinations: nearbyDestinations.slice(0, 3),
-          icon: <TrendingUp className="h-5 w-5 text-emerald-400" />
-        });
-      }
+    // 2. Trending near you
+    if (nearbyDestinations.length > 0) {
+      newInsights.push({
+        type: 'trending',
+        title: 'Trending Near You',
+        description: `Found ${nearbyDestinations.length} popular destinations nearby`,
+        destinations: nearbyDestinations.slice(0, 3),
+        icon: <TrendingUp className="h-5 w-5 text-emerald-400" />
+      });
+    }
 
-      // 3. Complete your trip (suggest missing categories)
-      const visitedCategories = userPreferences.visitedCategories || [];
-      const allCategories = Array.from(new Set(destinations.map(d => d.category)));
-      const missingCategories = allCategories.filter(c => !visitedCategories.includes(c));
-      
-      if (missingCategories.length > 0) {
-        const suggestedCategory = missingCategories[0];
-        const explored = visitedCategories.length > 0
-          ? visitedCategories.join(', ')
-          : 'popular highlights';
-        newInsights.push({
-          type: 'suggestion',
-          title: 'Complete Your Experience',
-          description: `You have explored ${explored}. Try ${suggestedCategory} next!`,
-          destinations: getDestinationsByCategory(suggestedCategory).slice(0, 2),
-          icon: <Compass className="h-5 w-5 text-cyan-400" />
-        });
-      }
+    // 3. Complete your trip (suggest missing categories)
+    const visitedCategories = userPreferences.visitedCategories || [];
+    const allCategories = Array.from(new Set(destinations.map(d => d.category)));
+    const missingCategories = allCategories.filter(c => !visitedCategories.includes(c));
+    
+    if (missingCategories.length > 0) {
+      const suggestedCategory = missingCategories[0];
+      const explored = visitedCategories.length > 0
+        ? visitedCategories.join(', ')
+        : 'popular highlights';
+      newInsights.push({
+        type: 'suggestion',
+        title: 'Complete Your Experience',
+        description: `You have explored ${explored}. Try ${suggestedCategory} next!`,
+        destinations: getDestinationsByCategory(suggestedCategory).slice(0, 2),
+        icon: <Compass className="h-5 w-5 text-cyan-400" />
+      });
+    }
 
-      // 4. Hidden gems (high rating, less "crowded")
-      const hiddenGems = destinations
-        .filter(d => d.rating >= 4.5)
-        .sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name))
-        .slice(0, 2);
-      
-      if (hiddenGems.length > 0) {
-        newInsights.push({
-          type: 'hidden-gem',
-          title: 'Hidden Gems 💎',
-          description: 'Highly-rated spots off the beaten path',
-          destinations: hiddenGems,
-          icon: <Sparkles className="h-5 w-5 text-purple-400" />
-        });
-      }
+    // 4. Hidden gems (high rating, less "crowded")
+    const hiddenGems = destinations
+      .filter(d => d.rating >= 4.5)
+      .sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name))
+      .slice(0, 2);
+    
+    if (hiddenGems.length > 0) {
+      newInsights.push({
+        type: 'hidden-gem',
+        title: 'Hidden Gems 💎',
+        description: 'Highly-rated spots off the beaten path',
+        destinations: hiddenGems,
+        icon: <Sparkles className="h-5 w-5 text-purple-400" />
+      });
+    }
 
-      return newInsights;
-    };
-
-    setInsights(generateInsights());
+    return newInsights;
   }, [destinations, nearbyDestinations, userPreferences, selectedLocation, getDestinationsByCategory]);
+
+  useEffect(() => {
+    setInsights(generateInsights());
+  }, [generateInsights]);
 
   // AI Chat functionality (rule-based for demo)
   const handleSendMessage = () => {
@@ -294,7 +289,7 @@ export function AITravelAssistant({
                     </p>
                     <div className="flex items-center gap-2 mt-3">
                       <div className="flex -space-x-2">
-                        {nearbyDestinations.slice(0, 4).map((dest, i) => (
+                        {nearbyDestinations.slice(0, 4).map((dest) => (
                           <div 
                             key={dest._id}
                             className="w-6 h-6 rounded-full bg-slate-700 border-2 border-slate-800 flex items-center justify-center text-xs"

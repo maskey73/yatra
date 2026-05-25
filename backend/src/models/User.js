@@ -84,6 +84,8 @@ const userSchema = new mongoose.Schema({
   licenseNumber: String,
   rating: { type: Number, default: 0 },
   reviewCount: { type: Number, default: 0 },
+  // Per-guide commission override (null = use platform default from PlatformSettings)
+  commissionRate: { type: Number, min: 0, max: 1, default: null },
   
   // Phone verification fields
   phone: {

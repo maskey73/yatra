@@ -595,12 +595,13 @@ exports.requestOTP = async (req, res) => {
     } catch (emailError) {
       console.error('OTP email delivery failed:', emailError.message);
 
-      if (process.env.NODE_ENV !== 'production') {
+      // SECURITY: devOtp must ONLY be sent in explicit development mode.
+      if (process.env.NODE_ENV === 'development') {
         return res.status(200).json({
           success: true,
-          message: 'OTP generated, but email delivery failed in non-production mode.',
-          emailDeliveryFailed: true,
+          message: 'OTP generated, but email delivery failed in development mode.',
           devOtp: otp,
+          // L-8: emailDeliveryFailed removed — field was sent but never read by any frontend component
         });
       }
 
@@ -761,8 +762,8 @@ exports.getAllUsers = async (req, res) => {
   try {
     const { role } = req.query;
     // Pagination support
-    const page = Math.max(1, parseInt(req.query.page) || 1);
-    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 20));
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 20));
     const skip = (page - 1) * limit;
 
     const query = role ? { role } : {};
@@ -947,10 +948,11 @@ exports.sendPhoneOTP = async (req, res) => {
   try {
     const { phone } = req.body;
     
-    if (!phone || phone.length !== 10) {
+    // H-2: Reject non-digit strings like "AAAAAAAAAA" or "0000000000" with special chars
+    if (!phone || !/^\d{10}$/.test(phone)) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide a valid 10-digit Nepali phone number'
+        message: 'Please provide a valid 10-digit phone number'
       });
     }
     
@@ -993,14 +995,16 @@ exports.sendPhoneOTP = async (req, res) => {
       ipAddress: req.ip
     });
 
-    // TODO: Connect real SMS gateway here. For real-world workable testing now, 
-    // we bypass the SMS network and log it, returning success to the frontend.
-    console.log(`[PHONE-OTP SIMULATION] OTP for ${phone} is: ${otp}`);
+    // H-1: Guard OTP log — unconditional console.log exposes OTPs in production logs
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[PHONE-OTP SIMULATION] OTP for ${phone} is: ${otp}`);
+    }
 
     res.status(200).json({
       success: true,
       message: 'OTP sent successfully to your phone.',
-      // Optionally provide OTP in response during development to make testing easier
+      // SECURITY: devOtp must ONLY be sent in explicit development mode.
+      // 'not production' is too broad — it includes staging, test, and undefined.
       ...(process.env.NODE_ENV === 'development' && { devOtp: otp })
     });
   } catch (error) {

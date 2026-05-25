@@ -21,7 +21,18 @@ const optionalEnvVars = [
   'ESEWA_STATUS_URL',
   'CLOUDINARY_CLOUD_NAME',
   'CLOUDINARY_API_KEY',
-  'CLOUDINARY_API_SECRET'
+  'CLOUDINARY_API_SECRET',
+  'AI_PROVIDER',
+  'OPENROUTER_API_KEY',
+  'OPENROUTER_MODEL',
+  'OPENROUTER_BASE_URL',
+  'OPENROUTER_HTTP_REFERER',
+  'OPENROUTER_APP_NAME',
+  'OLLAMA_BASE_URL',
+  'OLLAMA_MODEL',
+  'OPENAI_API_KEY',
+  'OPENAI_MODEL',
+  'OPENAI_BASE_URL'
 ];
 
 function validateEnv() {
@@ -74,7 +85,12 @@ function validateEnv() {
     EMAIL_PORT: '587',
     EMAIL_FROM: 'noreply@yatra.com',
     ESEWA_PAYMENT_URL: 'https://rc-epay.esewa.com.np/api/epay/main/v2/form',
-    ESEWA_STATUS_URL: 'https://uat.esewa.com.np/api/epay/transaction/status/'
+    ESEWA_STATUS_URL: 'https://uat.esewa.com.np/api/epay/transaction/status/',
+    AI_PROVIDER: 'auto',
+    OPENROUTER_BASE_URL: 'https://openrouter.ai/api/v1',
+    OPENROUTER_APP_NAME: 'Yatra',
+    OLLAMA_BASE_URL: 'http://localhost:11434/v1',
+    OLLAMA_MODEL: 'llama3.1:8b',
   };
 
   const missingOptionalWithoutDefaults = optionalEnvVars.filter(

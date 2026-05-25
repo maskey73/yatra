@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const Booking = require('../models/Booking');
 
 // @desc    Get all guides
 // @route   GET /api/guides
@@ -130,5 +131,90 @@ exports.updateAvailability = async (req, res) => {
       message: 'Server error',
       error: error.message
     });
+  }
+};
+
+// @desc    Get guide's recent booking history (public, privacy-safe)
+// @route   GET /api/guides/:id/booking-history
+// @access  Public
+exports.getGuideBookingHistory = async (req, res) => {
+  try {
+    const guideId = req.params.id;
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(20, Math.max(1, parseInt(req.query.limit) || 5));
+    const skip = (page - 1) * limit;
+
+    // Verify guide exists and is public-facing
+    const guide = await User.findOne({
+      _id: guideId,
+      role: 'guide',
+      verified: true,
+      suspended: false
+    }).select('_id');
+
+    if (!guide) {
+      return res.status(404).json({ success: false, message: 'Guide not found' });
+    }
+
+    const [bookings, total] = await Promise.all([
+      Booking.find({
+        guide: guideId,
+        status: 'completed'
+      })
+        .populate('destinations', 'name category')
+        .populate('tourist', 'country')   // Privacy: only country, never name/email
+        .select('destinations startDate endDate numberOfDays review.rating completedAt')
+        .sort('-completedAt')
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      Booking.countDocuments({ guide: guideId, status: 'completed' })
+    ]);
+
+    // Transform for privacy: extract only safe fields
+    const history = bookings.map(b => ({
+      id: b._id,
+      route: (b.destinations || []).map(d => d.name).join(' → '),
+      destinations: (b.destinations || []).map(d => ({
+        name: d.name,
+        category: d.category
+      })),
+      date: b.completedAt || b.endDate,
+      startDate: b.startDate,
+      endDate: b.endDate,
+      durationDays: b.numberOfDays,
+      rating: b.review?.rating || null,
+      customerFrom: b.tourist?.country || 'Nepal'
+    }));
+
+    res.status(200).json({
+      success: true,
+      count: history.length,
+      total,
+      page,
+      pages: Math.ceil(total / limit),
+      data: history
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Server error',
+      error: error.message
+    });
+  }
+};
+
+// @desc    Get list of currently online guide IDs (set by Socket.io)
+// @route   GET /api/guides/online
+// @access  Public
+exports.getOnlineGuides = async (req, res) => {
+  try {
+    const onlineGuides = req.app.get('onlineGuides');
+    res.status(200).json({
+      success: true,
+      data: Array.from(onlineGuides || [])
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error', error: error.message });
   }
 };

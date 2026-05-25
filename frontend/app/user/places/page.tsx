@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import api from '@/lib/api';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -44,10 +44,6 @@ export default function PlacesPage() {
     fetchPlaces();
   }, []);
 
-  useEffect(() => {
-    filterAndSortPlaces();
-  }, [places, searchTerm, categoryFilter, regionFilter, sortBy]);
-
   const fetchPlaces = async () => {
     try {
       const response = await api.get('/destinations');
@@ -59,10 +55,9 @@ export default function PlacesPage() {
     }
   };
 
-  const filterAndSortPlaces = () => {
+  const filterAndSortPlaces = useCallback(() => {
     let filtered = [...places];
 
-    // Search filter
     if (searchTerm) {
       filtered = filtered.filter((place) =>
         place.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -70,32 +65,29 @@ export default function PlacesPage() {
       );
     }
 
-    // Category filter
     if (categoryFilter !== 'all') {
       filtered = filtered.filter((place) => place.category.toLowerCase() === categoryFilter);
     }
 
-    // Region filter
     if (regionFilter !== 'all') {
       filtered = filtered.filter((place) => place.region.toLowerCase() === regionFilter);
     }
 
-    // Sort
     filtered.sort((a, b) => {
       switch (sortBy) {
-        case 'rating':
-          return b.rating - a.rating;
-        case 'popular':
-          return b.reviewCount - a.reviewCount;
-        case 'name':
-          return a.name.localeCompare(b.name);
-        default:
-          return 0;
+        case 'rating': return b.rating - a.rating;
+        case 'popular': return b.reviewCount - a.reviewCount;
+        case 'name': return a.name.localeCompare(b.name);
+        default: return 0;
       }
     });
 
     setFilteredPlaces(filtered);
-  };
+  }, [places, searchTerm, categoryFilter, regionFilter, sortBy]);
+
+  useEffect(() => {
+    filterAndSortPlaces();
+  }, [filterAndSortPlaces]);
 
   const clearFilters = () => {
     setSearchTerm('');
@@ -136,36 +128,29 @@ export default function PlacesPage() {
 
   return (
     <div className="space-y-6 pb-6">
-      <div className="premium-hero p-6 md:p-8">
-        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <Badge className="mb-3 border-white/25 bg-white/15 text-white backdrop-blur">
-              <Sparkles className="mr-1 h-3.5 w-3.5" />
-              Curated for Comfort Travelers
-            </Badge>
-            <h1 className="premium-heading text-3xl font-bold md:text-4xl">Explore Places</h1>
-            <p className="mt-2 max-w-2xl text-sm text-white/85 md:text-base">
-              Discover trusted destinations across Nepal with better filters, cleaner cards, and smoother planning.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 gap-2 md:gap-3">
-            <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center">
-              <p className="text-xl font-bold">{places.length}</p>
-              <p className="text-xs text-white/80">All Places</p>
+      <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Discover</p>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Explore Places</h1>
+          <p className="text-sm text-muted-foreground">
+            Discover trusted destinations across Nepal with better filters and smoother planning.
+          </p>
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-3">
+          {[
+            { label: 'All Places',  value: places.length },
+            { label: 'Showing',     value: filteredPlaces.length },
+            { label: 'Categories',  value: categories.length - 1 },
+          ].map((c) => (
+            <div key={c.label} className="flex flex-col rounded-xl p-3.5 ring-1 bg-muted/40 ring-border/60">
+              <span className="text-2xl font-bold tabular-nums text-foreground">{c.value}</span>
+              <span className="mt-0.5 text-xs font-medium text-muted-foreground">{c.label}</span>
             </div>
-            <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center">
-              <p className="text-xl font-bold">{filteredPlaces.length}</p>
-              <p className="text-xs text-white/80">Showing</p>
-            </div>
-            <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center">
-              <p className="text-xl font-bold">{categories.length - 1}</p>
-              <p className="text-xs text-white/80">Categories</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
-      <div className="premium-panel p-4 md:p-5 space-y-4">
+      <div className="rounded-xl border border-border/60 bg-card p-4 md:p-5 space-y-4 shadow-sm">
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <SlidersHorizontal className="h-4 w-4 text-primary" />
           Search & Filters
@@ -279,7 +264,7 @@ export default function PlacesPage() {
       </div>
 
       {filteredPlaces.length === 0 ? (
-        <Card className="premium-empty">
+        <Card className="border border-dashed border-border/60 shadow-none">
           <CardContent className="py-1 text-center">
             <p className="text-muted-foreground">No places found matching your criteria</p>
             <Button variant="outline" onClick={clearFilters} className="mt-4">

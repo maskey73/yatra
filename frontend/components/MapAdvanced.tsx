@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { haversineDistance, formatDistance } from '@/lib/distanceUtils';
 import { escapeHtml } from '@/lib/htmlUtils';
-import { fetchNearbyAmenities, Amenity } from '@/lib/overpassService';
+import { fetchNearbyAmenities, fetchSnacksAlongRoute, Amenity, RouteSnackStop } from '@/lib/overpassService';
 import { Button } from '@/components/ui/button';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Loader2, Coffee, X, MapPin, Navigation, Route, Flag } from 'lucide-react';
@@ -18,10 +18,16 @@ const categoryIcons: { [key: string]: string } = {
   Urban: '🏙️',
 };
 
-const amenityIcons: Record<string, string> = {
-  cafe: '☕',
-  fast_food: '🍔',
-  restaurant: '🍽️',
+const amenityLabels: Record<string, string> = {
+  cafe: 'Cafe',
+  fast_food: 'Quick Bite',
+  restaurant: 'Restaurant',
+};
+
+const amenityShortLabels: Record<string, string> = {
+  cafe: 'CF',
+  fast_food: 'QB',
+  restaurant: 'RS',
 };
 
 interface Destination {
@@ -58,7 +64,10 @@ interface MapProps {
   // NEW: Route to destination when selected
   routeToDestination?: Destination | null;
   // NEW: Callback when route is calculated
-  onRouteCalculated?: (route: { distance: number; duration: number; stops: RouteStop[] }) => void;
+  onRouteCalculated?: (route: { distance: number; duration: number; stops: RouteStop[]; snacks: RouteSnackStop[] }) => void;
+  snackFinderEnabled?: boolean;
+  snackFinderAutoSearch?: boolean;
+  snackSearchRadius?: number;
 }
 
 interface NearbyRecommendation {
@@ -189,6 +198,32 @@ function createUserMarkerHtml(): string {
   `;
 }
 
+function createAmenityMarkerHtml(type: string, variant: 'nearby' | 'route' = 'nearby'): string {
+  const label = amenityShortLabels[type] || 'FD';
+  const isRoute = variant === 'route';
+  const bg = isRoute ? '#f97316' : '#16a34a';
+  const border = isRoute ? '#fed7aa' : '#bbf7d0';
+
+  return `
+    <div style="
+      width: ${isRoute ? 34 : 30}px;
+      height: ${isRoute ? 34 : 30}px;
+      border-radius: 999px;
+      background: ${bg};
+      border: 2px solid ${border};
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+      animation: snackMarkerIn 220ms ease-out both;
+    ">${label}</div>
+  `;
+}
+
 // Debounce helper
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -209,21 +244,27 @@ function MapInner({
   destinations = [],
   routeToDestination,
   onRouteCalculated,
+  snackFinderEnabled = false,
+  snackFinderAutoSearch = false,
+  snackSearchRadius = 3000,
 }: MapProps) {
   const mapRef = useRef<any>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const markersLayerRef = useRef<any>(null);
   const userLocationLayerRef = useRef<any>(null);
   const amenitiesLayerRef = useRef<any>(null);
+  const routeSnackLayerRef = useRef<any>(null);
   const routeLayerRef = useRef<any>(null);
   const routeControlRef = useRef<any>(null);
   const leafletRef = useRef<any>(null);
+  const autoSnackSearchRef = useRef(false);
   const [isReady, setIsReady] = useState(false);
 
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isTracking, setIsTracking] = useState(false);
 
   const [amenities, setAmenities] = useState<AmenityWithDistance[]>([]);
+  const [routeSnacks, setRouteSnacks] = useState<RouteSnackStop[]>([]);
   const [isLoadingAmenities, setIsLoadingAmenities] = useState(false);
   const [activeRoute, setActiveRoute] = useState<{to: string; distance: string; duration?: string} | null>(null);
   const [routeStops, setRouteStops] = useState<RouteStop[]>([]);
@@ -283,6 +324,7 @@ function MapInner({
       markersLayerRef.current = L.layerGroup().addTo(mapRef.current);
       userLocationLayerRef.current = L.layerGroup().addTo(mapRef.current);
       amenitiesLayerRef.current = L.layerGroup().addTo(mapRef.current);
+      routeSnackLayerRef.current = L.layerGroup().addTo(mapRef.current);
       routeLayerRef.current = L.layerGroup().addTo(mapRef.current);
 
       if (enableClickToSelect && onMapClick) {
@@ -363,6 +405,8 @@ function MapInner({
       routeControlRef.current = null;
     }
     routeLayerRef.current?.clearLayers();
+    routeSnackLayerRef.current?.clearLayers();
+    setRouteSnacks([]);
 
     try {
       // Import routing machine
@@ -377,6 +421,8 @@ function MapInner({
         addWaypoints: false,
         draggableWaypoints: false,
         fitSelectedRoutes: true,
+        show: false,
+        collapsible: true,
         showAlternatives: false,
         lineOptions: {
           styles: [{ color: '#3b82f6', weight: 5, opacity: 0.8, dashArray: '10, 10' }],
@@ -386,10 +432,14 @@ function MapInner({
 
       routeControlRef.current = control;
 
-      control.on('routesfound', (e: any) => {
+      control.on('routesfound', async (e: any) => {
         const route = e.routes[0];
         const distanceKm = (route.summary.totalDistance / 1000).toFixed(1);
         const durationMin = Math.round(route.summary.totalTime / 60);
+        const routeCoordinates: [number, number][] = (route.coordinates || []).map((coord: any) => [
+          coord.lat,
+          coord.lng,
+        ]);
         
         setActiveRoute({ 
           to: destination.name, 
@@ -398,12 +448,14 @@ function MapInner({
         });
 
         // Find attractions along the route
-        if (destinations.length > 0 && route.coordinates) {
-          const stops: RouteStop[] = destinations
+        let stops: RouteStop[] = [];
+
+        if (destinations.length > 0 && routeCoordinates.length > 0) {
+          stops = destinations
             .filter(d => d._id !== destination._id)
             .map(d => {
               const dist = haversineDistance(userLat, userLng, d.lat, d.lng);
-              const isOnRoute = isPointNearRoute([d.lat, d.lng], route.coordinates, 8);
+              const isOnRoute = isPointNearRoute([d.lat, d.lng], routeCoordinates, 8);
               return { destination: d, distance: dist, isOnRoute };
             })
             .filter(s => s.isOnRoute && s.distance <= 50)
@@ -414,12 +466,29 @@ function MapInner({
           
           // Display route stops on map
           displayRouteStops(stops);
-          
-          // Notify parent
+        }
+
+        try {
+          const snacks = routeCoordinates.length > 0
+            ? await fetchSnacksAlongRoute(routeCoordinates)
+            : [];
+
+          setRouteSnacks(snacks);
+          displayRouteSnackMarkers(snacks);
+
           onRouteCalculated?.({
             distance: route.summary.totalDistance,
             duration: route.summary.totalTime,
-            stops
+            stops,
+            snacks,
+          });
+        } catch (error) {
+          console.error('Route snacks error:', error);
+          onRouteCalculated?.({
+            distance: route.summary.totalDistance,
+            duration: route.summary.totalTime,
+            stops,
+            snacks: [],
           });
         }
 
@@ -480,14 +549,46 @@ function MapInner({
     });
   }, [isReady]);
 
+  const displayRouteSnackMarkers = useCallback((snacks: RouteSnackStop[]) => {
+    if (!isReady || !routeSnackLayerRef.current || !leafletRef.current) return;
+
+    const L = leafletRef.current;
+    routeSnackLayerRef.current.clearLayers();
+
+    snacks.forEach((snack) => {
+      const snackIcon = L.divIcon({
+        html: createAmenityMarkerHtml(snack.type, 'route'),
+        className: '',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+      });
+
+      L.marker([snack.lat, snack.lng], { icon: snackIcon, zIndexOffset: 700 })
+        .bindPopup(`
+          <div style="min-width: 180px; padding: 6px;">
+            <strong style="color:#111827;">${escapeHtml(snack.name)}</strong>
+            <p style="margin: 4px 0; font-size: 12px; color: #4b5563;">
+              ${escapeHtml(amenityLabels[snack.type] || 'Food stop')}
+            </p>
+            <p style="margin: 0; font-size: 12px; color: #f97316;">
+              ${formatDistance(snack.distanceFromRoute)} from route
+            </p>
+          </div>
+        `)
+        .addTo(routeSnackLayerRef.current);
+    });
+  }, [isReady]);
+
   const clearRoute = useCallback(() => {
     if (routeControlRef.current && mapRef.current) {
       mapRef.current.removeControl(routeControlRef.current);
       routeControlRef.current = null;
     }
     routeLayerRef.current?.clearLayers();
+    routeSnackLayerRef.current?.clearLayers();
     setActiveRoute(null);
     setRouteStops([]);
+    setRouteSnacks([]);
   }, []);
 
   const getUserLocation = useCallback(() => {
@@ -546,6 +647,8 @@ function MapInner({
   }, [isReady]);
 
   const handleFindSnacks = useCallback(async () => {
+    if (!snackFinderEnabled) return;
+
     if (!userLocation) {
       toast.error('Please enable location first');
       return;
@@ -555,7 +658,7 @@ function MapInner({
     setIsLoadingAmenities(true);
 
     try {
-      const results = await fetchNearbyAmenities(lat, lng, 3000); // Reduced radius to 3km
+      const results = await fetchNearbyAmenities(lat, lng, snackSearchRadius);
       // Limit to 10 closest amenities
       const limited: AmenityWithDistance[] = results
         .map(a => ({...a, distance: haversineDistance(lat, lng, a.lat, a.lon)}))
@@ -569,7 +672,16 @@ function MapInner({
     } finally {
       setIsLoadingAmenities(false);
     }
-  }, [userLocation]);
+  }, [snackFinderEnabled, snackSearchRadius, userLocation]);
+
+  useEffect(() => {
+    if (!snackFinderEnabled || !snackFinderAutoSearch || !userLocation || autoSnackSearchRef.current) {
+      return;
+    }
+
+    autoSnackSearchRef.current = true;
+    handleFindSnacks();
+  }, [handleFindSnacks, snackFinderAutoSearch, snackFinderEnabled, userLocation]);
 
   // Extended amenity type with distance
   const displayAmenityMarkers = useCallback((amenityList: AmenityWithDistance[]) => {
@@ -582,10 +694,8 @@ function MapInner({
       str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
     amenityList.forEach((amenity) => {
-      const icon = amenityIcons[amenity.type] || '🍴';
-
       const amenityIcon = L.divIcon({
-        html: `<div style="font-size:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">${icon}</div>`,
+        html: createAmenityMarkerHtml(amenity.type),
         className: '',
         iconSize: [30, 30],
         iconAnchor: [15, 15],
@@ -597,6 +707,7 @@ function MapInner({
           <p style="margin:4px 0;font-size:12px;color:#666;">
             ${amenity.distance ? escapeHtml(formatDistance(amenity.distance)) : ''} away
           </p>
+          <p style="margin:0;font-size:12px;color:#666;">${escapeHtml(amenityLabels[amenity.type] || 'Food stop')}</p>
           <button
             style="margin-top:8px;padding:6px 12px;background:#16a34a;color:white;border:none;border-radius:4px;cursor:pointer;"
           >
@@ -643,6 +754,8 @@ function MapInner({
         addWaypoints: false,
         draggableWaypoints: false,
         fitSelectedRoutes: true,
+        show: false,
+        collapsible: true,
         showAlternatives: false,
         lineOptions: {
           styles: [{ color: '#3b82f6', weight: 4, opacity: 0.8 }],
@@ -725,6 +838,16 @@ function MapInner({
 
   return (
     <div className="relative" style={{ height, width: '100%' }}>
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+      <style jsx global>{`
+        .leaflet-routing-container {
+          display: none !important;
+        }
+        @keyframes snackMarkerIn {
+          from { opacity: 0; transform: scale(0.72); }
+          to { opacity: 1; transform: scale(1); }
+        }
+      `}</style>
       <div
         ref={mapContainerRef}
         style={{ height: '100%', width: '100%', borderRadius: '12px' }}
@@ -732,23 +855,25 @@ function MapInner({
       />
 
       <div className="absolute top-4 right-4 z-[400] flex flex-col gap-2">
-        <Button
-          onClick={handleFindSnacks}
-          disabled={isLoadingAmenities || !userLocation}
-          className="shadow-lg bg-emerald-600/90 hover:bg-emerald-700/90 text-white backdrop-blur-sm border border-emerald-500/30"
-        >
-          {isLoadingAmenities ? (
-            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-          ) : (
-            <Coffee className="h-4 w-4 mr-2" />
-          )}
-          Find Snacks
-        </Button>
+        {snackFinderEnabled ? (
+          <Button
+            onClick={handleFindSnacks}
+            disabled={isLoadingAmenities || !userLocation}
+            className="gap-2 border border-primary/20 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
+          >
+            {isLoadingAmenities ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Coffee className="h-4 w-4" />
+            )}
+            Find Snacks
+          </Button>
+        ) : null}
 
         <Button
           onClick={getUserLocation}
           variant="outline"
-          className="shadow-lg glass text-slate-200 border-white/20 hover:bg-white/10"
+          className="border-border bg-card/95 text-foreground shadow-sm backdrop-blur hover:bg-muted"
           size="sm"
           disabled={isTracking}
         >
@@ -818,6 +943,11 @@ function MapInner({
                     </div>
                   </div>
                 )}
+                {routeSnacks.length > 0 && (
+                  <p className="mt-2 text-xs text-orange-300">
+                    {routeSnacks.length} food stop{routeSnacks.length > 1 ? 's' : ''} found along this route
+                  </p>
+                )}
               </div>
               <button
                 onClick={clearRoute}
@@ -841,7 +971,7 @@ function MapInner({
             ) : (
               <>
                 <div className="w-2 h-2 bg-amber-500 rounded-full" />
-                <span>Click 📍 for location</span>
+                <span>Use location button</span>
               </>
             )}
           </div>
@@ -859,19 +989,21 @@ function MapInner({
                 <p className="text-xs text-slate-400 mb-3">
                   {formatDistance(nearbyRecommendation.distance)} away
                 </p>
-                <Button
-                  onClick={handleFindSnacks}
-                  disabled={isLoadingAmenities}
-                  size="sm"
-                  className="bg-amber-600/80 hover:bg-amber-700/80 text-white"
-                >
-                  {isLoadingAmenities ? (
-                    <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                  ) : (
-                    <Coffee className="h-3 w-3 mr-1" />
-                  )}
-                  Find Snacks
-                </Button>
+                {snackFinderEnabled ? (
+                  <Button
+                    onClick={handleFindSnacks}
+                    disabled={isLoadingAmenities}
+                    size="sm"
+                    className="gap-1 bg-primary text-primary-foreground hover:bg-primary/90"
+                  >
+                    {isLoadingAmenities ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <Coffee className="h-3 w-3" />
+                    )}
+                    Find Snacks
+                  </Button>
+                ) : null}
               </div>
               <button
                 onClick={() => setShowRecommendationCard(false)}
@@ -886,12 +1018,13 @@ function MapInner({
 
       {/* Amenities List - Show all 10 with distance */}
       {amenities.length > 0 && (
-        <div className="absolute bottom-4 right-4 z-[400] max-w-xs max-h-64 overflow-y-auto">
-          <GlassCard className="shadow-lg p-3">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm font-semibold text-slate-200">
-                Nearby ({amenities.length})
-              </p>
+        <div className="absolute inset-x-3 bottom-4 z-[400] mx-auto max-h-44 w-[min(44rem,calc(100%-1.5rem))] overflow-hidden rounded-lg border border-border/80 bg-card/95 text-card-foreground shadow-lg backdrop-blur md:inset-x-auto md:left-1/2 md:-translate-x-1/2">
+          <div className="p-3">
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold">Nearby Snacks</p>
+                <p className="text-xs text-muted-foreground">{amenities.length} places in range</p>
+              </div>
               <button
                 onClick={() => {
                   setAmenities([]);
@@ -899,29 +1032,31 @@ function MapInner({
                     amenitiesLayerRef.current.clearLayers();
                   }
                 }}
-                className="text-slate-400 hover:text-slate-200"
+                className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <X className="h-3 w-3" />
               </button>
             </div>
-            <div className="space-y-1">
+            <div className="grid max-h-28 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
               {amenities.map((amenity) => (
                 <div
                   key={amenity.id}
-                  className="text-sm p-2 rounded hover:bg-white/10 cursor-pointer transition-colors"
+                  className="cursor-pointer rounded-md border border-transparent p-2 text-sm transition-colors hover:border-primary/20 hover:bg-primary/5"
                   onClick={() => getDirections(amenity.lat, amenity.lon, amenity.name)}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{amenityIcons[amenity.type] || '🍴'}</span>
-                    <span className="truncate font-medium text-slate-200">{amenity.name}</span>
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">
+                      {amenityShortLabels[amenity.type] || 'FD'}
+                    </span>
+                    <span className="truncate font-medium">{amenity.name}</span>
                   </div>
-                  <div className="text-xs text-slate-400 ml-6">
+                  <div className="ml-8 text-xs text-muted-foreground">
                     {amenity.distance ? formatDistance(amenity.distance) : ''} away
                   </div>
                 </div>
               ))}
             </div>
-          </GlassCard>
+          </div>
         </div>
       )}
     </div>

@@ -174,7 +174,7 @@ export default function PlaceDetailPage() {
       {/* Back Button */}
       <div className="container mx-auto px-4 py-4">
         <Link href="/user/places">
-          <Button variant="outline" size="sm" className="premium-panel">
+          <Button variant="outline" size="sm" className="rounded-xl border border-border/60 bg-card">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Places
           </Button>
@@ -236,10 +236,10 @@ export default function PlaceDetailPage() {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button variant="outline" size="icon" className="premium-panel" onClick={toggleSaved}>
+                    <Button variant="outline" size="icon" className="rounded-xl border border-border/60 bg-card" onClick={toggleSaved}>
                       <Heart className={`h-5 w-5 ${isSaved ? 'fill-primary text-primary' : ''}`} />
                     </Button>
-                    <Button variant="outline" size="icon" className="premium-panel">
+                    <Button variant="outline" size="icon" className="rounded-xl border border-border/60 bg-card">
                       <Share2 className="h-5 w-5" />
                     </Button>
                   </div>
@@ -303,7 +303,7 @@ export default function PlaceDetailPage() {
             {/* Map */}
             <div>
               <h2 className="font-serif text-2xl font-bold mb-4">Location</h2>
-              <Card className="premium-surface">
+              <Card className="border border-border/60 shadow-sm">
                 <CardContent className="p-4">
                   <MapAdvanced
                     center={[place.location.coordinates[1], place.location.coordinates[0]]}
@@ -380,7 +380,7 @@ export default function PlaceDetailPage() {
                 </Dialog>
               </div>
               {reviews.length === 0 ? (
-                <Card className="premium-empty">
+                <Card className="border border-dashed border-border/60 shadow-none">
                   <CardContent className="py-8 text-center text-muted-foreground">
                     No reviews yet. Be the first to review this place!
                   </CardContent>
@@ -388,7 +388,7 @@ export default function PlaceDetailPage() {
               ) : (
                 <div className="space-y-4">
                   {reviews.map((review) => (
-                    <Card key={review._id} className="premium-surface">
+                    <Card key={review._id} className="border border-border/60 shadow-sm">
                       <CardContent className="p-4">
                         <div className="flex items-start gap-4">
                           <div className="relative h-10 w-10 rounded-full bg-muted flex items-center justify-center overflow-hidden">
@@ -423,7 +423,7 @@ export default function PlaceDetailPage() {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Available Guides */}
-            <Card className="premium-surface">
+            <Card className="border border-border/60 shadow-sm">
               <CardHeader>
                 <CardTitle>Available Guides</CardTitle>
               </CardHeader>
@@ -465,7 +465,7 @@ export default function PlaceDetailPage() {
 
             {/* Nearby Places */}
             {nearbyPlaces.length > 0 && (
-              <Card className="premium-surface">
+              <Card className="border border-border/60 shadow-sm">
                 <CardHeader>
                   <CardTitle>Nearby Attractions</CardTitle>
                 </CardHeader>

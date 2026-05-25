@@ -49,7 +49,7 @@ function TestimonialCard({ t, featured = false }: { t: (typeof testimonials)[0];
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
             key={`star-${t.id}-${i}`}
-            className={`${featured ? "h-4 w-4" : "h-3.5 w-3.5"} ${i < t.rating ? "fill-yellow-500 text-yellow-500" : "text-muted-foreground/20"}`}
+            className={`${featured ? "h-4 w-4" : "h-3.5 w-3.5"} ${i < t.rating ? "fill-amber-400 text-amber-400" : "text-muted-foreground/20"}`}
           />
         ))}
       </div>
@@ -78,8 +78,8 @@ export function Testimonials() {
     <section id="testimonials" className="relative bg-card py-24 lg:py-32 overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/3 blur-3xl" />
-      <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-primary/3 blur-3xl" />
+      <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/[0.06] blur-3xl" />
+      <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-primary/[0.06] blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
         <motion.div
